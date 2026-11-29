@@ -1,0 +1,43 @@
+{
+  "name": "gahub",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc -b",
+    "supabase:start": "supabase start",
+    "supabase:reset": "supabase db reset",
+    "supabase:test": "supabase test db",
+    "deploy:pages": "npm run build && wrangler pages deploy dist"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.17",
+    "@astryxdesign/theme-neutral": "0.7.17",
+    "@stylexjs/stylex": "0.19.2",
+    "@supabase/supabase-js": "2.119.2",
+    "docx": "9.16.1",
+    "docx-preview": "0.4.1",
+    "docxtemplater": "3.71.1",
+    "lucide-react": "1.82.0",
+    "pizzip": "3.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "supabase": "3.4.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "5.1.2",
+    "wrangler": "4.169.0"
+  }
+}

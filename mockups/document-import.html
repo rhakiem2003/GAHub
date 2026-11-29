@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <title>GAHub — Mockup Impor Dokumen</title>
+  <style>
+    :root {
+      --app-bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --surface-hover: #f2f5f8;
+      --border: #e5e9ef;
+      --border-strong: #d6dde7;
+      --text: #1d2939;
+      --muted: #667085;
+      --faint: #98a2b3;
+      --accent: #234f7d;
+      --accent-hover: #193e67;
+      --accent-soft: #edf3f9;
+      --accent-border: #d6e3f1;
+      --success: #157347;
+      --success-soft: #eaf6ef;
+      --warning: #9a6700;
+      --warning-soft: #fff5db;
+      --danger: #b42318;
+      --danger-soft: #fef0ef;
+      --info: #175cd3;
+      --info-soft: #eff6ff;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
+      --shadow-md: 0 12px 32px rgba(16, 24, 40, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      font-family: var(--font-family-body, "Figtree", "Segoe UI", sans-serif);
+      color: var(--text);
+      background: var(--app-bg);
+      font-synthesis: none;
+    }
+
+    [data-theme="dark"] {
+      --app-bg: #0f1720;
+      --surface: #151f2b;
+      --surface-muted: #111a24;
+      --surface-hover: #1c2937;
+      --border: #2a3745;
+      --border-strong: #3a4a5a;
+      --text: #e7edf5;
+      --muted: #a7b3c2;
+      --faint: #748397;
+      --accent: #78a8dd;
+      --accent-hover: #a4c6ec;
+      --accent-soft: #1b3048;
+      --accent-border: #2d4a69;
+      --success: #6ed39a;
+      --success-soft: #173a2a;
+      --warning: #f2c15d;
+      --warning-soft: #3b3017;
+      --danger: #f79a91;
+      --danger-soft: #40201f;
+      --info: #84b6ff;
+      --info-soft: #192e4b;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.18);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.32);
+    }
+
+    * { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; min-width: 320px; overflow-x: hidden; background: var(--app-bg); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      outline-offset: 2px;
+    }
+    .icon { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-sm { width: 15px; height: 15px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .app-shell { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; }
+
+    .sidebar { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border); padding: 24px 16px 16px; z-index: 30; }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 10px 24px; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: var(--accent); color: #fff; font-weight: 800; letter-spacing: -0.04em; box-shadow: var(--shadow-sm); }
+    .brand-copy strong { display: block; font-size: 18px; letter-spacing: -0.04em; }
+    .brand-copy span { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .workspace-switcher { display: flex; align-items: center; gap: 10px; padding: 10px; margin: 0 2px 24px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-muted); }
+    .workspace-avatar { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 750; font-size: 12px; }
+    .workspace-switcher strong { display: block; font-size: 12px; }
+    .workspace-switcher span { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .nav-section { margin-bottom: 22px; }
+    .nav-section-label { padding: 0 12px; margin-bottom: 8px; color: var(--faint); font-size: 10px; font-weight: 750; letter-spacing: 0.12em; }
+    .nav-item { width: 100%; display: flex; align-items: center; gap: 11px; padding: 10px 12px; margin: 2px 0; border: 0; border-radius: 9px; background: transparent; color: var(--muted); text-align: left; font-size: 13px; font-weight: 600; }
+    .nav-item:hover { background: var(--surface-hover); color: var(--text); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); }
+    .nav-item .nav-count { margin-left: auto; min-width: 22px; padding: 2px 6px; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 10px; text-align: center; }
+    .sidebar-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
+    .user-card { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; }
+    .user-avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-hover); color: var(--accent); font-size: 12px; font-weight: 750; }
+    .user-card strong { display: block; font-size: 12px; }
+    .user-card span { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .user-card .icon { margin-left: auto; color: var(--faint); }
+
+    .topbar { height: 66px; display: flex; align-items: center; gap: 16px; padding: 0 30px; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 20; }
+    .breadcrumb { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+    .breadcrumb strong { color: var(--text); font-weight: 650; }
+    .topbar-spacer { flex: 1; }
+    .demo-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid var(--accent-border); border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; }
+    .demo-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .icon-button { width: 36px; height: 36px; display: inline-grid; place-items: center; padding: 0; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--muted); }
+    .icon-button:hover { background: var(--surface-hover); color: var(--text); }
+    .text-button { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 6px 4px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .text-button:hover { color: var(--text); }
+
+    .main-shell { min-width: 0; }
+    .main-content { padding: 30px; max-width: 1540px; min-width: 0; margin: 0 auto; }
+    .page-stack { display: flex; flex-direction: column; min-width: 0; gap: 22px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .eyebrow { margin-bottom: 7px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 0.13em; }
+    h1 { margin: 0; font-size: clamp(25px, 3vw, 32px); line-height: 1.15; letter-spacing: -0.045em; }
+    .page-description { max-width: 680px; margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 9px 13px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text); font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: var(--shadow-sm); }
+    .button:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .button-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .button-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    [data-theme="dark"] .button-primary { color: #0d1c2b; }
+    .button-primary:disabled { opacity: .5; cursor: not-allowed; }
+    .button-sm { min-height: 32px; padding: 6px 10px; font-size: 11px; }
+
+    .mini-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .stat-card { display: flex; gap: 13px; align-items: flex-start; padding: 17px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
+    button.stat-card { width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
+    button.stat-card:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    button.stat-card.is-active { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    button.stat-card.is-active .stat-label { color: var(--accent); }
+    .stat-copy { display: flex; flex-direction: column; min-width: 0; }
+    .stat-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+    .stat-icon.success { color: var(--success); background: var(--success-soft); }
+    .stat-icon.warning { color: var(--warning); background: var(--warning-soft); }
+    .stat-icon.info { color: var(--info); background: var(--info-soft); }
+    .stat-label { display: block; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .stat-value { display: block; margin-top: 4px; font-size: 25px; line-height: 1; font-weight: 780; letter-spacing: -0.04em; }
+    .stat-note { display: block; margin-top: 7px; color: var(--faint); font-size: 10px; }
+    button.stat-card.is-active .stat-note { color: var(--accent); }
+
+    .panel { min-width: 0; max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .table-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+    .toolbar-title { min-width: 150px; }
+    .toolbar-title h2 { margin: 0; font-size: 14px; letter-spacing: -0.02em; }
+    .toolbar-title p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+    .toolbar-spacer { flex: 1; }
+    .search-field { position: relative; width: min(280px, 30vw); }
+    .search-field .icon { position: absolute; top: 50%; left: 11px; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+    .search-field input { width: 100%; height: 36px; padding: 8px 11px 8px 35px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-muted); color: var(--text); font-size: 11px; }
+    .filter-select { height: 36px; min-width: 150px; padding: 7px 30px 7px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-muted); color: var(--muted); font-size: 11px; }
+    .table-wrap { max-width: 100%; overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; min-width: 980px; }
+    .data-table th { padding: 11px 16px; border-bottom: 1px solid var(--border); background: var(--surface-muted); color: var(--faint); text-align: left; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .data-table td { padding: 13px 16px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 11px; vertical-align: middle; }
+    .data-table tbody tr:last-child td { border-bottom: 0; }
+    .data-table tbody tr { transition: background 120ms ease; cursor: pointer; }
+    .data-table tbody tr:hover { background: var(--surface-muted); }
+    .primary-cell { display: flex; align-items: center; gap: 11px; min-width: 230px; }
+    .item-avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 800; flex: 0 0 34px; }
+    .primary-cell strong { display: block; color: var(--text); font-size: 12px; font-weight: 700; }
+    .primary-cell span { display: block; margin-top: 4px; color: var(--faint); font-size: 9.5px; }
+    .profile-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-muted); color: var(--muted); font-size: 9px; font-weight: 700; white-space: nowrap; }
+    .profile-badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--faint); }
+    .profile-badge.oss::before { background: var(--info); }
+    .profile-badge.vehicle::before { background: var(--success); }
+    .profile-badge.contract::before { background: var(--warning); }
+    .profile-badge.insurance::before { background: var(--accent); }
+    .profile-badge.certificate::before { background: #7a5af8; }
+    .profile-badge.permit::before { background: #0e9384; }
+    .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px; font-size: 9px; font-weight: 750; white-space: nowrap; }
+    .status-badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .status-success { color: var(--success); background: var(--success-soft); }
+    .status-warning { color: var(--warning); background: var(--warning-soft); }
+    .status-danger { color: var(--danger); background: var(--danger-soft); }
+    .status-neutral { color: var(--muted); background: var(--surface-hover); }
+    .expiry { display: block; color: var(--text); font-size: 11px; }
+    .expiry small { display: block; margin-top: 3px; color: var(--warning); font-size: 9px; font-weight: 650; }
+    .row-chevron { color: var(--faint); }
+    .table-footer { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--border); color: var(--faint); font-size: 10px; }
+    .table-footer strong { color: var(--muted); }
+    .table-footer .footer-legend { margin-left: auto; display: flex; gap: 13px; }
+    .legend-dot { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .empty-state { padding: 50px 20px; text-align: center; }
+    .empty-state h3 { margin: 0; font-size: 14px; }
+    .empty-state p { max-width: 380px; margin: 7px auto 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+    dialog { width: min(620px, calc(100vw - 32px)); max-height: calc(100vh - 40px); padding: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); box-shadow: var(--shadow-md); overflow: auto; }
+    dialog.modal-large { width: min(1020px, calc(100vw - 32px)); }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(2px); }
+    .modal-header { display: flex; align-items: flex-start; gap: 13px; padding: 20px 22px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); z-index: 2; }
+    .modal-title-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: var(--accent-soft); color: var(--accent); flex: 0 0 40px; }
+    .modal-header h2 { margin: 0; font-size: 17px; letter-spacing: -0.025em; }
+    .modal-header p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .modal-close { margin-left: auto; }
+    .modal-content { padding: 20px 22px; }
+    .modal-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 16px 22px; border-top: 1px solid var(--border); background: var(--surface-muted); }
+    .modal-actions .action-note { margin-right: auto; color: var(--faint); font-size: 10px; line-height: 1.5; }
+
+    .steps { display: flex; align-items: center; gap: 6px; padding: 14px 22px; border-bottom: 1px solid var(--border); background: var(--surface-muted); }
+    .step { display: inline-flex; align-items: center; gap: 8px; color: var(--faint); font-size: 10.5px; font-weight: 700; }
+    .step-num { width: 21px; height: 21px; display: grid; place-items: center; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--surface); font-size: 9.5px; }
+    .step.active { color: var(--accent); }
+    .step.active .step-num { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .step.done { color: var(--success); }
+    .step.done .step-num { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+    .step-line { flex: 1; height: 1px; background: var(--border-strong); min-width: 12px; }
+
+    .profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .profile-card { text-align: left; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+    .profile-card:hover { border-color: var(--border-strong); background: var(--surface-muted); }
+    .profile-card.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .profile-card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .profile-card-top strong { font-size: 12px; }
+    .profile-card-top .status-badge { margin-left: auto; }
+    .profile-card p { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .profile-card small { display: block; margin-top: 7px; color: var(--faint); font-size: 9px; }
+
+    .section-label { margin: 18px 0 8px; color: var(--faint); font-size: 9px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+    .template-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 11px 12px; border: 1px dashed var(--border-strong); border-radius: 10px; background: var(--surface-muted); }
+    .template-row span { margin-right: auto; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .dropzone { margin-top: 12px; padding: 18px; border: 1.5px dashed var(--border-strong); border-radius: 11px; background: var(--surface-muted); text-align: center; }
+    .dropzone .dz-icon { width: 40px; height: 40px; display: grid; place-items: center; margin: 0 auto 8px; border-radius: 11px; background: var(--surface); color: var(--accent); border: 1px solid var(--border); }
+    .dropzone strong { display: block; font-size: 12px; }
+    .dropzone p { margin: 5px auto 12px; max-width: 460px; color: var(--muted); font-size: 10px; line-height: 1.55; }
+    .sample-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; }
+
+    .notice { display: flex; gap: 9px; padding: 10px 12px; border: 1px solid var(--accent-border); border-radius: 9px; background: var(--accent-soft); color: var(--text); font-size: 10px; line-height: 1.55; }
+    .notice .icon { color: var(--accent); margin-top: 1px; }
+    .alert { display: flex; gap: 9px; padding: 10px 12px; border-radius: 9px; font-size: 10.5px; line-height: 1.55; }
+    .alert .icon { margin-top: 1px; }
+    .alert-danger { background: var(--danger-soft); color: var(--danger); }
+    .alert-warning { background: var(--warning-soft); color: var(--warning); }
+    .alert-success { background: var(--success-soft); color: var(--success); }
+    .alert strong { font-weight: 750; }
+
+    .file-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-muted); }
+    .file-summary .item-avatar { border-radius: 8px; }
+    .file-summary strong { display: block; font-size: 11.5px; }
+    .file-summary small { display: block; margin-top: 3px; color: var(--faint); font-size: 9.5px; }
+    .file-summary .counts { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+    .count-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px; font-size: 9px; font-weight: 750; }
+    .count-ok { color: var(--success); background: var(--success-soft); }
+    .count-error { color: var(--danger); background: var(--danger-soft); }
+    .count-warn { color: var(--warning); background: var(--warning-soft); }
+
+    .preview-wrap { margin-top: 13px; border: 1px solid var(--border); border-radius: 10px; overflow: auto; max-height: 330px; }
+    .preview-table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    .preview-table th { position: sticky; top: 0; padding: 9px 11px; background: var(--surface-muted); border-bottom: 1px solid var(--border); color: var(--faint); text-align: left; font-size: 8.5px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; z-index: 1; }
+    .preview-table td { padding: 9px 11px; border-bottom: 1px solid var(--border); font-size: 10.5px; color: var(--muted); vertical-align: top; }
+    .preview-table tbody tr:last-child td { border-bottom: 0; }
+    .preview-table tr.row-error { background: color-mix(in srgb, var(--danger-soft) 55%, transparent); }
+    .preview-table tr.row-warn { background: color-mix(in srgb, var(--warning-soft) 55%, transparent); }
+    .preview-table td strong { display: block; color: var(--text); font-size: 10.5px; }
+    .preview-table td small { display: block; margin-top: 2px; color: var(--faint); font-size: 9px; }
+    .issues { margin-top: 13px; display: grid; gap: 6px; }
+    .issue { display: flex; gap: 8px; padding: 8px 10px; border-radius: 8px; font-size: 10px; line-height: 1.5; }
+    .issue .icon { flex: 0 0 14px; margin-top: 1px; }
+    .issue-error { color: var(--danger); background: var(--danger-soft); }
+    .issue-warn { color: var(--warning); background: var(--warning-soft); }
+
+    .done-state { padding: 26px 10px 10px; text-align: center; }
+    .done-check { width: 52px; height: 52px; display: grid; place-items: center; margin: 0 auto 12px; border-radius: 50%; background: var(--success-soft); color: var(--success); }
+    .done-state h3 { margin: 0; font-size: 16px; }
+    .done-state p { max-width: 460px; margin: 7px auto 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .done-facts { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .fact { padding: 8px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-muted); font-size: 10px; color: var(--muted); }
+    .fact strong { color: var(--text); }
+
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; }
+    .detail-item { min-width: 0; }
+    .detail-item.full { grid-column: 1 / -1; }
+    .detail-label { color: var(--faint); font-size: 9px; font-weight: 750; letter-spacing: 0.07em; text-transform: uppercase; }
+    .detail-value { margin-top: 4px; color: var(--text); font-size: 12px; overflow-wrap: anywhere; }
+    .detail-value.money { font-variant-numeric: tabular-nums; font-weight: 750; }
+    .detail-section { padding: 16px 22px; border-top: 1px solid var(--border); }
+    .detail-section h3 { display: flex; align-items: center; gap: 7px; margin: 0 0 12px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .detail-section:first-child { border-top: 0; }
+    .detail-empty { color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .status-renew { color: var(--accent); background: var(--accent-soft); }
+    .renewal-list { display: grid; gap: 8px; }
+    .renewal-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-muted); }
+    .renewal-row span { min-width: 0; }
+    .renewal-row strong { display: block; font-size: 11px; }
+    .renewal-row small { display: block; margin-top: 3px; color: var(--muted); font-size: 9.5px; line-height: 1.45; overflow-wrap: anywhere; }
+    .renewal-row > small { flex: 0 0 auto; margin-top: 1px; color: var(--faint); }
+    .renewal-form { display: grid; gap: 14px; padding: 16px 22px; }
+    .renewal-form label { display: grid; gap: 6px; color: var(--muted); font-size: 10px; font-weight: 700; }
+    .renewal-form input, .renewal-form textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-muted); color: var(--text); font: inherit; font-size: 12px; }
+    .renewal-form input[type="date"] { max-width: 320px; }
+    .renewal-form textarea { min-height: 68px; resize: vertical; }
+    .renewal-form .form-hint { color: var(--faint); font-size: 9.5px; font-weight: 500; line-height: 1.5; }
+    .renewal-form .form-error { padding: 9px 11px; border: 1px solid var(--danger); border-radius: 8px; background: var(--danger-soft); color: var(--danger); font-size: 10px; font-weight: 650; }
+
+    .toast-region { position: fixed; right: 22px; bottom: 22px; z-index: 100; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast { display: flex; align-items: flex-start; gap: 10px; width: min(360px, calc(100vw - 32px)); padding: 13px 14px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); box-shadow: var(--shadow-md); animation: toast-in 160ms ease-out; pointer-events: auto; }
+    .toast-icon { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: var(--success-soft); color: var(--success); flex: 0 0 27px; }
+    .toast.error .toast-icon { background: var(--danger-soft); color: var(--danger); }
+    .toast.info .toast-icon { background: var(--info-soft); color: var(--info); }
+    .toast strong { display: block; font-size: 11px; }
+    .toast p { margin: 3px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .toast-close { margin-left: auto; border: 0; background: transparent; color: var(--faint); padding: 0; }
+    @keyframes toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 1120px) {
+      .sidebar { width: 230px; }
+      .app-shell { grid-template-columns: 230px minmax(0, 1fr); }
+      .mini-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-content { padding: 24px; }
+    }
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .page-header { flex-direction: column; align-items: flex-start; }
+      .header-actions { justify-content: flex-start; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 0 18px; }
+      .main-content { padding: 18px 14px 28px; }
+    }
+    @media (max-width: 600px) {
+      .mini-stats { grid-template-columns: 1fr; }
+      .demo-pill { display: none; }
+      .header-actions { width: 100%; }
+      .header-actions .button { flex: 1 1 130px; }
+      .search-field { width: 100%; }
+      .filter-select { flex: 1 1 140px; }
+      .table-toolbar { align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">GA</div>
+        <div class="brand-copy"><strong>GAHub</strong><span>GENERAL AFFAIR</span></div>
+      </div>
+      <div class="workspace-switcher">
+        <div class="workspace-avatar">GA</div>
+        <div><strong>GAHub Operasional</strong><span>Asia/Jakarta</span></div>
+      </div>
+      <nav aria-label="Navigasi utama">
+        <div class="nav-section">
+          <div class="nav-section-label">WORKSPACE</div>
+          <button class="nav-item" data-nav><span class="icon">▦</span> Ringkasan</button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">OPERASIONAL</div>
+          <button class="nav-item active" aria-current="page"><span class="icon">✓</span> Legalitas &amp; STNK <span class="nav-count">8</span></button>
+          <button class="nav-item" data-nav><span class="icon">▤</span> Generator dokumen</button>
+          <button class="nav-item" data-nav><span class="icon">▥</span> Inventaris &amp; Aset</button>
+          <button class="nav-item" data-nav><span class="icon">☑</span> Tugas &amp; follow-up</button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">SISTEM</div>
+          <button class="nav-item" data-nav><span class="icon">⚙</span> Pengaturan</button>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar">GA</div>
+          <div><strong>Operator</strong><span>Pemilik workspace</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="breadcrumb"><span>GAHub</span><span>/</span><strong>Legalitas &amp; STNK</strong></div>
+        <div class="topbar-spacer"></div>
+        <span class="demo-pill">MOCKUP · IMPOR DOKUMEN</span>
+        <button class="icon-button" id="themeToggle" aria-label="Aktifkan tema gelap">◐</button>
+      </header>
+
+      <main class="main-content">
+        <div class="page-stack">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow">OPERASIONAL</div>
+              <h1>Legalitas &amp; STNK</h1>
+              <p class="page-description">Satu tempat untuk dokumen legal perusahaan, kendaraan, izin, kontrak, asuransi, dan sertifikat. Impor banyak dokumen sekaligus dengan template sesuai kelompoknya.</p>
+            </div>
+            <div class="header-actions">
+              <button class="button" id="exportCsv">Ekspor CSV</button>
+              <button class="button button-primary" id="openImport"><span class="icon icon-sm">⇪</span> Impor dokumen</button>
+              <button class="button" data-nav><span class="icon icon-sm">+</span> Tambah dokumen</button>
+            </div>
+          </div>
+
+          <div class="mini-stats" aria-label="Filter cepat daftar dokumen">
+            <button type="button" class="stat-card is-active" data-card="all" aria-pressed="true"><span class="stat-icon">▤</span><span class="stat-copy"><span class="stat-label">Total dokumen</span><span class="stat-value" id="statTotal">8</span><span class="stat-note" id="statGroupsNote">Tujuh kelompok terpakai</span></span></button>
+            <button type="button" class="stat-card" data-card="active" aria-pressed="false"><span class="stat-icon success">✓</span><span class="stat-copy"><span class="stat-label">Aktif</span><span class="stat-value" id="statActive">7</span><span class="stat-note">Masih berlaku</span></span></button>
+            <button type="button" class="stat-card" data-card="due" aria-pressed="false"><span class="stat-icon warning">!</span><span class="stat-copy"><span class="stat-label">Jatuh tempo dekat</span><span class="stat-value" id="statDue">1</span><span class="stat-note">≤ 30 hari</span></span></button>
+            <button type="button" class="stat-card" data-card="archived" aria-pressed="false"><span class="stat-icon info">▣</span><span class="stat-copy"><span class="stat-label">Arsip</span><span class="stat-value" id="statArchived">1</span><span class="stat-note">Disimpan, tidak aktif</span></span></button>
+          </div>
+
+          <section class="panel">
+            <div class="table-toolbar">
+              <div class="toolbar-title"><h2>Daftar dokumen</h2><p id="tableSubtitle">8 dokumen · 4 kelompok</p></div>
+              <div class="toolbar-spacer"></div>
+              <label class="search-field">
+                <span class="icon icon-sm">⌕</span>
+                <input id="searchInput" type="search" placeholder="Cari nama, nomor, pemilik..." aria-label="Cari dokumen" />
+              </label>
+              <select class="filter-select" id="profileFilter" aria-label="Filter kelompok dokumen">
+                <option value="">Semua kelompok</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Dokumen</th><th>Kelompok</th><th>Pemilik / entitas</th><th>Terbit</th><th>Berakhir</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody id="docRows"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="footerCount"><strong>8</strong> dokumen</span>
+              <span class="footer-legend"><span class="legend-dot" style="color: var(--success)">Aktif</span><span class="legend-dot" style="color: var(--warning)">Jatuh tempo dekat</span><span class="legend-dot" style="color: var(--muted)">Arsip</span></span>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="importDialog" class="modal-large" aria-labelledby="importTitle"></dialog>
+  <dialog id="detailDialog" class="modal-large" aria-labelledby="detailTitle"></dialog>
+  <div class="toast-region" id="toasts" aria-live="polite"></div>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+
+    const ICONS = {
+      upload: '<svg viewBox="0 0 24 24" class="icon"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',
+      close: '<svg viewBox="0 0 24 24" class="icon icon-sm"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+      file: '<svg viewBox="0 0 24 24" class="icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>',
+      download: '<svg viewBox="0 0 24 24" class="icon icon-sm"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>',
+      check: '<svg viewBox="0 0 24 24" class="icon"><path d="M20 6 9 17l-5-5"/></svg>',
+      alert: '<svg viewBox="0 0 24 24" class="icon icon-sm"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>',
+      info: '<svg viewBox="0 0 24 24" class="icon icon-sm"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>',
+      back: '<svg viewBox="0 0 24 24" class="icon icon-sm"><path d="m15 18-6-6 6-6"/></svg>'
+    };
+
+    const PROFILES = [
+      {
+        id: "company_oss", label: "Perusahaan / OSS", short: "OSS", badge: "oss",
+        description: "NIB, KBLI, NPWP, dan data OSS perusahaan.",
+        defaultType: "NIB", allowedTypes: "NIB, Surat, Lainnya", specialCount: 5,
+        attributes: [
+          { key: "nib", label: "NIB" },
+          { key: "kbli", label: "KBLI" },
+          { key: "tingkat_risiko", label: "Tingkat risiko" },
+          { key: "npwp", label: "NPWP" },
+          { key: "alamat_perusahaan", label: "Alamat perusahaan", full: true }
+        ],
+        sample: [
+          { name: "NIB PT Rintis Nusantara", type: "NIB", number: "", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2026-02-11", expires: "", archived: false, attributes: { nib: "9120007654321", kbli: "70209", tingkat_risiko: "Menengah", npwp: "01.234.567.8-901.000", alamat_perusahaan: "Jl. Gatot Subroto Kav. 21, Jakarta Selatan" } },
+          { name: "NPWP Badan PT Rintis Nusantara", type: "Surat", number: "01.234.567.8-901.000", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2025-08-14", expires: "", archived: false, attributes: { npwp: "01.234.567.8-901.000", alamat_perusahaan: "Jl. Gatot Subroto Kav. 21, Jakarta Selatan" } }
+        ]
+      },
+      {
+        id: "vehicle", label: "Kendaraan / STNK", short: "STNK", badge: "vehicle",
+        description: "STNK, nomor rangka/mesin, merek, dan tahun kendaraan.",
+        defaultType: "STNK", allowedTypes: "STNK, Dokumen Kendaraan, Surat, Lainnya", specialCount: 6,
+        attributes: [
+          { key: "nomor_rangka", label: "Nomor rangka" },
+          { key: "nomor_mesin", label: "Nomor mesin" },
+          { key: "jenis_kendaraan", label: "Jenis kendaraan" },
+          { key: "merek_model", label: "Merek / model" },
+          { key: "tahun_pembuatan", label: "Tahun pembuatan" },
+          { key: "alamat_pemilik", label: "Alamat pemilik", full: true }
+        ],
+        sample: [
+          { name: "STNK Toyota Avanza", type: "STNK", number: "B 9876 KL", vehicleNumber: "B 9876 KL", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2025-11-21", expires: "2027-11-20", archived: false, attributes: { nomor_rangka: "MHKM1BA3JKK012345", nomor_mesin: "1NR-F123456", jenis_kendaraan: "Mobil penumpang", merek_model: "Toyota Avanza 1.5 G", tahun_pembuatan: "2023", alamat_pemilik: "Jl. Gatot Subroto Kav. 21, Jakarta Selatan" } },
+          { name: "STNK Honda Vario 160", type: "STNK", number: "B 1234 XYZ", vehicleNumber: "B 1234 XYZ", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2026-03-31", expires: "2028-03-30", archived: false, attributes: { nomor_rangka: "MH1JM3113NK234567", nomor_mesin: "JM31E1234567", jenis_kendaraan: "Sepeda motor", merek_model: "Honda Vario 160", tahun_pembuatan: "2024", alamat_pemilik: "Jl. Gatot Subroto Kav. 21, Jakarta Selatan" } },
+          { name: "STNK Isuzu Elf", type: "STNK", number: "B 5566 QR", vehicleNumber: "B 5566 QR", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2026-01-10", expires: "2028-01-09", archived: false, attributes: { nomor_rangka: "MJELF3JJLNK345678", nomor_mesin: "4JJ1-345678", jenis_kendaraan: "Mobil barang", merek_model: "Isuzu Elf NLR", tahun_pembuatan: "2022", alamat_pemilik: "Jl. Gatot Subroto Kav. 21, Jakarta Selatan" } }
+        ]
+      },
+      {
+        id: "permit", label: "Izin / Persetujuan", short: "Izin", badge: "permit",
+        description: "Izin usaha, instansi penerbit, dan ruang lingkup.",
+        defaultType: "Izin", allowedTypes: "Izin, Surat, Lainnya", specialCount: 6,
+        attributes: [
+          { key: "jenis_izin", label: "Jenis izin" },
+          { key: "instansi_penerbit", label: "Instansi penerbit" },
+          { key: "kbli_terkait", label: "KBLI terkait" },
+          { key: "tingkat_risiko", label: "Tingkat risiko" },
+          { key: "wilayah", label: "Wilayah" },
+          { key: "ruang_lingkup_usaha", label: "Ruang lingkup usaha", full: true }
+        ],
+        sample: [
+          { name: "Izin Usaha Perdagangan", type: "Izin", number: "IUP-2025-3391", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2025-12-02", expires: "2030-12-31", archived: false, attributes: { jenis_izin: "Izin Usaha Perdagangan", instansi_penerbit: "Dinas Perdagangan DKI Jakarta", kbli_terkait: "46900", tingkat_risiko: "Rendah", wilayah: "DKI Jakarta", ruang_lingkup_usaha: "Perdagangan besar barang kebutuhan pokok" } },
+          { name: "Izin Trayek Operasional", type: "Izin", number: "IT-2026-118", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2026-01-05", expires: "2026-12-18", archived: false, attributes: { jenis_izin: "Izin Trayek", instansi_penerbit: "Dinas Perhubungan", kbli_terkait: "49411", tingkat_risiko: "Menengah", wilayah: "Jabodetabek" } }
+        ]
+      },
+      {
+        id: "contract", label: "Kontrak", short: "Kontrak", badge: "contract",
+        description: "Pihak, nilai kontrak, dan masa berlaku perjanjian.",
+        defaultType: "Kontrak", allowedTypes: "Kontrak, Surat, Lainnya", specialCount: 4,
+        attributes: [
+          { key: "pihak_pertama", label: "Pihak pertama" },
+          { key: "pihak_kedua", label: "Pihak kedua" },
+          { key: "nilai_kontrak", label: "Nilai kontrak", money: true },
+          { key: "tanggal_mulai_berlaku", label: "Mulai berlaku", date: true }
+        ],
+        sample: [
+          { name: "Kontrak Sewa Gudang Cikarang", type: "Kontrak", number: "KSG-2026-014", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2026-06-20", expires: "2028-06-30", archived: false, attributes: { pihak_pertama: "PT Rintis Nusantara", pihak_kedua: "PT Logistik Sentosa", nilai_kontrak: "180000000", tanggal_mulai_berlaku: "2026-07-01" } },
+          { name: "Perjanjian Pemeliharaan Lift", type: "Kontrak", number: "PL-2026-009", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2026-03-01", expires: "2027-02-28", archived: false, attributes: { pihak_pertama: "PT Rintis Nusantara", pihak_kedua: "CV Teknik Mandiri", nilai_kontrak: "24000000", tanggal_mulai_berlaku: "2026-03-01" } }
+        ]
+      },
+      {
+        id: "insurance", label: "Asuransi", short: "Asuransi", badge: "insurance",
+        description: "Polis, penanggung, objek, dan nilai pertanggungan.",
+        defaultType: "Asuransi", allowedTypes: "Asuransi, Surat, Lainnya", specialCount: 5,
+        attributes: [
+          { key: "nomor_polis", label: "Nomor polis" },
+          { key: "perusahaan_asuransi", label: "Perusahaan asuransi" },
+          { key: "objek_tertanggung", label: "Objek tertanggung" },
+          { key: "cakupan", label: "Cakupan" },
+          { key: "nilai_pertanggungan", label: "Nilai pertanggungan", money: true }
+        ],
+        sample: [
+          { name: "Polis Asuransi Kendaraan", type: "Asuransi", number: "", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2026-12-19", expires: "2027-12-18", archived: false, attributes: { nomor_polis: "POL-778812", perusahaan_asuransi: "Asuransi Sinar Mas", objek_tertanggung: "Toyota Avanza B 9876 KL", cakupan: "Comprehensive", nilai_pertanggungan: "250000000" } },
+          { name: "Asuransi Kebakaran Gudang", type: "Asuransi", number: "POL-991204", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2026-04-01", expires: "2027-03-31", archived: false, attributes: { nomor_polis: "POL-991204", perusahaan_asuransi: "Asuransi Astra", objek_tertanggung: "Gudang Cikarang", cakupan: "Fire and allied perils", nilai_pertanggungan: "1500000000" } }
+        ]
+      },
+      {
+        id: "certificate", label: "Sertifikat", short: "Sertifikat", badge: "certificate",
+        description: "Sertifikat standar, penerbit, dan ruang lingkup.",
+        defaultType: "Surat", allowedTypes: "Surat, Lainnya", specialCount: 4,
+        attributes: [
+          { key: "nomor_sertifikat", label: "Nomor sertifikat" },
+          { key: "standar", label: "Standar" },
+          { key: "penerbit", label: "Penerbit" },
+          { key: "ruang_lingkup_sertifikasi", label: "Ruang lingkup", full: true }
+        ],
+        sample: [
+          { name: "Sertifikat ISO 9001:2015", type: "Surat", number: "", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2028-02-21", expires: "2031-02-20", archived: false, attributes: { nomor_sertifikat: "CERT-ISO-9001-2025", standar: "ISO 9001:2015", penerbit: "BSI Indonesia", ruang_lingkup_sertifikasi: "Jasa pengelolaan gedung dan fasilitas" } },
+          { name: "Sertifikat K3 Kemnaker", type: "Surat", number: "K3-2026-552", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2026-07-15", expires: "2029-07-14", archived: false, attributes: { standar: "SMK3", penerbit: "Kementerian Ketenagakerjaan" } }
+        ]
+      },
+      {
+        id: "general", label: "Umum", short: "Umum", badge: "",
+        description: "Dokumen legal lain tanpa kolom khusus.",
+        defaultType: "Lainnya", allowedTypes: "Semua jenis legal", specialCount: 0,
+        attributes: [],
+        sample: [
+          { name: "Surat Keterangan Domisili", type: "Surat", number: "SKD-2026-118", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2027-05-31", expires: "2028-05-31", archived: false, attributes: {} },
+          { name: "Tanda Daftar Perusahaan", type: "Lainnya", number: "TDP-2024-771", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2024-10-01", expires: "2027-09-30", archived: false, attributes: {} }
+        ]
+      }
+    ];
+
+    const DOCS = [
+      { id: "d1", name: "STNK Operasional", profile: "vehicle", type: "STNK", number: "B 1234 XYZ", vehicleNumber: "B 1234 XYZ", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2024-04-01", expires: "2027-03-31", archived: false, attributes: { nomor_rangka: "MH1JM3113PK111111", nomor_mesin: "JM31E1111111", jenis_kendaraan: "Sepeda motor", merek_model: "Honda Vario 160", tahun_pembuatan: "2023", alamat_pemilik: "Jl. Gatot Subroto Kav. 21, Jakarta Selatan" }, renewals: [{ id: "r-d1", previousExpiry: "2022-03-31", newExpiry: "2027-03-31", note: "Perpanjangan STNK 5 tahun", changedAt: "2024-04-01" }] },
+      { id: "d2", name: "NIB PT Rintis Nusantara", profile: "company_oss", type: "NIB", number: "9120001234567", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2024-02-11", expires: "", archived: false, attributes: { nib: "9120001234567", kbli: "46900", tingkat_risiko: "Menengah", npwp: "01.234.567.8-901.000", alamat_perusahaan: "Jl. Gatot Subroto Kav. 21, Jakarta Selatan" } },
+      { id: "d3", name: "Kontrak Sewa Gudang Cikarang", profile: "contract", type: "Kontrak", number: "KSG-2026-014", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2026-06-20", expires: "2027-06-30", archived: false, attributes: { pihak_pertama: "PT Rintis Nusantara", pihak_kedua: "PT Logistik Sentosa", nilai_kontrak: "180000000", tanggal_mulai_berlaku: "2026-07-01" } },
+      { id: "d4", name: "Polis Asuransi Kendaraan", profile: "insurance", type: "Asuransi", number: "POL-778812", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2025-12-19", expires: "2026-12-18", archived: false, attributes: { nomor_polis: "POL-778812", perusahaan_asuransi: "Asuransi Sinar Mas", objek_tertanggung: "Toyota Avanza B 9876 KL", cakupan: "Comprehensive", nilai_pertanggungan: "250000000" } },
+      { id: "d5", name: "Sertifikat ISO 9001:2015", profile: "certificate", type: "Surat", number: "CERT-ISO-9001-2025", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2025-02-21", expires: "2028-02-20", archived: false, attributes: { nomor_sertifikat: "CERT-ISO-9001-2025", standar: "ISO 9001:2015", penerbit: "BSI Indonesia", ruang_lingkup_sertifikasi: "Jasa pengelolaan gedung dan fasilitas" } },
+      { id: "d6", name: "Izin Usaha Perdagangan", profile: "permit", type: "Izin", number: "IUP-2025-3391", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2025-12-02", expires: "2029-12-31", archived: false, attributes: { jenis_izin: "Izin Usaha Perdagangan", instansi_penerbit: "Dinas Perdagangan DKI Jakarta", kbli_terkait: "46900", tingkat_risiko: "Rendah", wilayah: "DKI Jakarta", ruang_lingkup_usaha: "Perdagangan besar barang kebutuhan pokok" } },
+      { id: "d7", name: "Surat Keterangan Domisili", profile: "general", type: "Surat", number: "SKD-2026-118", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2026-05-31", expires: "2027-05-31", archived: false, attributes: {} },
+      { id: "d8", name: "STNK Lama (Arsip)", profile: "vehicle", type: "STNK", number: "B 2222 AA", vehicleNumber: "B 2222 AA", owner: "PT Rintis Nusantara", entity: "PT Rintis Nusantara", issued: "2020-01-01", expires: "2024-01-01", archived: true, attributes: { merek_model: "Toyota Kijang Innova", tahun_pembuatan: "2015" } }
+    ];
+
+    const TODAY = new Date("2026-11-29T00:00:00+07:00");
+    const state = { query: "", profile: "", card: "" };
+    let importState = null;
+
+    const profileById = (id) => PROFILES.find((profile) => profile.id === id) || PROFILES[PROFILES.length - 1];
+    const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+    function fmtDate(iso) {
+      if (!iso) return "—";
+      const date = new Date(iso + "T00:00:00");
+      if (Number.isNaN(date.getTime())) return iso;
+      return date.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function fmtMoney(digits) {
+      const value = Number(String(digits || "").replace(/\D/g, ""));
+      if (!Number.isFinite(value) || !value) return digits || "—";
+      return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value);
+    }
+
+    function daysUntil(iso) {
+      if (!iso) return null;
+      const date = new Date(iso + "T00:00:00");
+      return Math.round((date - TODAY) / 86400000);
+    }
+
+    function isDueSoon(doc) {
+      const due = daysUntil(doc.expires);
+      return !doc.archived && due !== null && due >= 0 && due <= 30;
+    }
+
+    function statusLabel(doc) {
+      if (doc.archived) return "Arsip";
+      return isDueSoon(doc) ? "Segera berakhir" : "Aktif";
+    }
+
+    function statusClass(doc) {
+      if (doc.archived) return "status-neutral";
+      return isDueSoon(doc) ? "status-warning" : "status-success";
+    }
+
+    function effectiveNumber(doc) {
+      return doc.number || doc.attributes.nib || doc.attributes.nomor_polis || doc.attributes.nomor_sertifikat || doc.vehicleNumber || "";
+    }
+
+    function normalizeIdentity(value) {
+      return String(value || "").replace(/\s+/g, "").toLowerCase();
+    }
+
+    function docIdentity(doc) {
+      const number = normalizeIdentity(effectiveNumber(doc));
+      return number ? normalizeIdentity(doc.type) + "|" + number : "";
+    }
+
+    function rowIdentity(row, profile) {
+      const number = normalizeIdentity(row.number || row.attributes.nib || row.attributes.nomor_polis || row.attributes.nomor_sertifikat || row.vehicleNumber);
+      const type = row.type || profile.defaultType;
+      return number ? normalizeIdentity(type) + "|" + number : "";
+    }
+
+    function nextDay(iso) {
+      if (!iso) return "";
+      const date = new Date(iso + "T00:00:00Z");
+      if (Number.isNaN(date.getTime())) return "";
+      return new Date(date.getTime() + 86400000).toISOString().slice(0, 10);
+    }
+
+    function renderTable() {
+      const query = state.query.trim().toLowerCase();
+      const rows = DOCS.filter((doc) => {
+        const matchesProfile = !state.profile || doc.profile === state.profile;
+        const matchesCard = !state.card
+          || (state.card === "active" && !doc.archived)
+          || (state.card === "due" && isDueSoon(doc))
+          || (state.card === "archived" && doc.archived);
+        const haystack = [doc.name, doc.number, doc.owner, doc.entity, profileById(doc.profile).label].join(" ").toLowerCase();
+        return matchesProfile && matchesCard && (!query || haystack.includes(query));
+      });
+
+      $("#docRows").innerHTML = rows.length ? rows.map((doc) => {
+        const profile = profileById(doc.profile);
+        const due = daysUntil(doc.expires);
+        const dueSoon = !doc.archived && due !== null && due >= 0 && due <= 30;
+        const initials = doc.name.slice(0, 2).toUpperCase();
+        return `
+          <tr data-detail="${doc.id}" tabindex="0">
+            <td><div class="primary-cell"><span class="item-avatar">${esc(initials)}</span><span><strong>${esc(doc.name)}</strong><span>${esc(effectiveNumber(doc) || "Tanpa nomor")}</span></span></div></td>
+            <td><span class="profile-badge ${profile.badge}">${esc(profile.short)}</span></td>
+            <td>${esc(doc.owner || doc.entity || "—")}</td>
+            <td>${esc(fmtDate(doc.issued))}</td>
+            <td><span class="expiry">${esc(fmtDate(doc.expires))}${dueSoon ? `<small>Jatuh tempo ${due} hari lagi</small>` : ""}</span></td>
+            <td><span class="status-badge ${statusClass(doc)}">${statusLabel(doc)}</span></td>
+            <td><span class="row-chevron">›</span></td>
+          </tr>`;
+      }).join("") : `<tr><td colspan="7"><div class="empty-state"><h3>Tidak ada dokumen yang cocok</h3><p>Ubah kata kunci, filter kelompok, atau klik ulang kartu ringkasan untuk melihat dokumen lain.</p></div></td></tr>`;
+
+      $("#footerCount").innerHTML = `<strong>${rows.length}</strong> dokumen ditampilkan`;
+      const profilesUsed = new Set(rows.map((doc) => doc.profile)).size;
+      const cardNote = { active: "aktif", due: "jatuh tempo ≤ 30 hari", archived: "arsip" }[state.card] || "";
+      $("#tableSubtitle").textContent = `${rows.length} dokumen · ${profilesUsed} kelompok${cardNote ? ` · ${cardNote}` : ""}`;
+
+      const active = DOCS.filter((doc) => !doc.archived).length;
+      const archived = DOCS.filter((doc) => doc.archived).length;
+      const dueSoon = DOCS.filter((doc) => {
+        const due = daysUntil(doc.expires);
+        return !doc.archived && due !== null && due >= 0 && due <= 30;
+      }).length;
+      $("#statTotal").textContent = DOCS.length;
+      $("#statActive").textContent = active;
+      $("#statArchived").textContent = archived;
+      $("#statDue").textContent = dueSoon;
+      $("#statGroupsNote").textContent = `${new Set(DOCS.map((doc) => doc.profile)).size} kelompok terpakai`;
+      $(".nav-count").textContent = DOCS.length;
+    }
+
+    function syncStatCards() {
+      document.querySelectorAll(".stat-card[data-card]").forEach((card) => {
+        const value = card.dataset.card;
+        const active = value === "all" ? !state.card : state.card === value;
+        card.classList.toggle("is-active", active);
+        card.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    function openDetail(id) {
+      const doc = DOCS.find((item) => item.id === id);
+      if (!doc) return;
+      const profile = profileById(doc.profile);
+      const detailDialog = $("#detailDialog");
+      const special = profile.attributes.length
+        ? `<div class="detail-grid">${profile.attributes.map((attribute) => `
+            <div class="detail-item${attribute.full ? " full" : ""}">
+              <div class="detail-label">${esc(attribute.label)}</div>
+              <div class="detail-value${attribute.money ? " money" : ""}">${attribute.money ? esc(fmtMoney(doc.attributes[attribute.key])) : attribute.date ? esc(fmtDate(doc.attributes[attribute.key])) : esc(doc.attributes[attribute.key] || "—")}</div>
+            </div>`).join("")}</div>`
+        : `<p class="detail-empty">Kelompok Umum tidak memiliki atribut khusus. Isi kolom generik di atas sudah cukup.</p>`;
+
+      detailDialog.innerHTML = `
+        <div class="modal-header">
+          <div class="modal-title-icon">${ICONS.file}</div>
+          <div><h2 id="detailTitle">${esc(doc.name)}</h2><p>${esc(profile.label)} · ${esc(doc.type)} · ${esc(statusLabel(doc))}</p></div>
+          <button class="icon-button modal-close" data-close-detail aria-label="Tutup detail">${ICONS.close}</button>
+        </div>
+        <div class="detail-section">
+          <h3>Data umum</h3>
+          <div class="detail-grid">
+            <div class="detail-item"><div class="detail-label">Nomor dokumen</div><div class="detail-value">${esc(doc.number || effectiveNumber(doc) || "—")}</div></div>
+            <div class="detail-item"><div class="detail-label">Pemilik</div><div class="detail-value">${esc(doc.owner || "—")}</div></div>
+            <div class="detail-item"><div class="detail-label">Entitas</div><div class="detail-value">${esc(doc.entity || "—")}</div></div>
+            <div class="detail-item"><div class="detail-label">Tanggal terbit</div><div class="detail-value">${esc(fmtDate(doc.issued))}</div></div>
+            <div class="detail-item"><div class="detail-label">Tanggal berakhir</div><div class="detail-value">${esc(fmtDate(doc.expires))}</div></div>
+            <div class="detail-item"><div class="detail-label">Status</div><div class="detail-value">${esc(statusLabel(doc))}</div></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <h3>Detail khusus · ${esc(profile.label)}</h3>
+          ${special}
+        </div>
+        <div class="detail-section">
+          <h3>Riwayat perpanjangan</h3>
+          ${(doc.renewals || []).length
+            ? `<div class="renewal-list">${doc.renewals.map((item) => `
+                <div class="renewal-row">
+                  <span><strong>${esc(fmtDate(item.previousExpiry))} → ${esc(fmtDate(item.newExpiry))}</strong><small>${esc(item.note)}</small></span>
+                  <small>${esc(fmtDate(item.changedAt))}</small>
+                </div>`).join("")}</div>`
+            : `<p class="detail-empty">Belum ada perpanjangan tercatat. Tanggal berakhir saat ini ${esc(fmtDate(doc.expires))}.</p>`}
+        </div>
+        <div class="modal-actions">
+          <span class="action-note">${doc.archived ? "Dokumen arsip hanya dapat dilihat dan tidak dapat diperpanjang." : "Perpanjangan mencatat tanggal lama, tanggal baru, dan menjadwalkan ulang pengingat."}</span>
+          <button class="button" data-close-detail>Tutup</button>
+          ${doc.archived ? "" : `<button class="button button-primary" data-renew="${doc.id}">Perpanjang</button>`}
+        </div>`;
+      if (typeof detailDialog.showModal === "function") detailDialog.showModal();
+      else detailDialog.setAttribute("open", "");
+    }
+
+    function openRenewal(id) {
+      const doc = DOCS.find((item) => item.id === id);
+      if (!doc || doc.archived) return;
+      const detailDialog = $("#detailDialog");
+      detailDialog.innerHTML = `
+        <div class="modal-header">
+          <div class="modal-title-icon">${ICONS.file}</div>
+          <div><h2 id="detailTitle">Perpanjang ${esc(doc.name)}</h2><p>${esc(doc.type)} · masa berlaku saat ini ${esc(fmtDate(doc.expires))}</p></div>
+          <button class="icon-button modal-close" data-close-detail aria-label="Tutup">${ICONS.close}</button>
+        </div>
+        <form class="renewal-form" novalidate>
+          <label>Tanggal berakhir baru
+            <input id="renewExpiry" type="date" required value="${esc(doc.expires || "")}" min="${esc(nextDay(doc.expires))}" />
+            <span class="form-hint">Harus setelah tanggal berakhir saat ini. Tanggal lama tidak ditimpa; sistem menyimpan riwayat perpanjangan.</span>
+          </label>
+          <label>Catatan perpanjangan (opsional)
+            <textarea id="renewNote" maxlength="200" placeholder="Contoh: Perpanjangan STNK 5 tahun di Samsat Jakarta Selatan"></textarea>
+          </label>
+          <div id="renewError" class="form-error" hidden></div>
+          <div class="notice">${ICONS.info}<span>Pengingat H-30, H-15, H-7, H-3, H-1, dan hari-H dihitung ulang dari tanggal baru setelah disimpan.</span></div>
+        </form>
+        <div class="modal-actions">
+          <span class="action-note">Perubahan hanya pada masa berlaku dan riwayat; atribut khusus tidak berubah.</span>
+          <button class="button" data-renew-back="${doc.id}">Batal</button>
+          <button class="button button-primary" data-renew-save="${doc.id}">Simpan perpanjangan</button>
+        </div>`;
+      if (typeof detailDialog.showModal === "function" && !detailDialog.open) detailDialog.showModal();
+      else detailDialog.setAttribute("open", "");
+      const input = $("#renewExpiry");
+      if (input) input.focus();
+    }
+
+    function saveRenewal(id) {
+      const doc = DOCS.find((item) => item.id === id);
+      if (!doc || doc.archived) return;
+      const expiryInput = $("#renewExpiry");
+      const noteInput = $("#renewNote");
+      const errorNode = $("#renewError");
+      const newExpiry = expiryInput ? expiryInput.value : "";
+      let message = "";
+      if (!newExpiry) message = "Isi tanggal berakhir baru.";
+      else if (doc.expires && newExpiry <= doc.expires) message = `Tanggal baru harus setelah ${fmtDate(doc.expires)}.`;
+      if (message) {
+        if (errorNode) { errorNode.textContent = message; errorNode.hidden = false; }
+        return;
+      }
+      const previousExpiry = doc.expires || "";
+      const note = noteInput && noteInput.value.trim() ? noteInput.value.trim() : "Perpanjangan masa berlaku";
+      doc.renewals = [{
+        id: "ren-" + Date.now(),
+        previousExpiry,
+        newExpiry,
+        note,
+        changedAt: "2026-11-29"
+      }, ...(doc.renewals || [])];
+      doc.expires = newExpiry;
+      renderTable();
+      openDetail(id);
+      toast("Masa berlaku diperpanjang", `${fmtDate(previousExpiry)} → ${fmtDate(newExpiry)} · riwayat tercatat · pengingat dijadwalkan ulang`);
+    }
+
+    function toast(message, type = "") {
+      const region = $("#toasts");
+      const node = document.createElement("div");
+      node.className = "toast " + type;
+      node.innerHTML = `<div class="toast-icon">${type === "error" ? ICONS.alert : type === "info" ? ICONS.info : ICONS.check}</div><div><strong>${esc(message)}</strong></div><button class="toast-close" aria-label="Tutup">${ICONS.close}</button>`;
+      node.querySelector(".toast-close").addEventListener("click", () => node.remove());
+      region.appendChild(node);
+      setTimeout(() => node.remove(), 5200);
+    }
+
+    function templateHeaders(profile) {
+      const core = ["nama_dokumen", "jenis_dokumen", "nomor_dokumen", "pemilik", "entitas", "tanggal_terbit", "tanggal_berakhir", "catatan", "status_arsip"];
+      const extra = profile.attributes.map((attribute) => attribute.key);
+      if (profile.id === "vehicle") extra.unshift("nomor_kendaraan");
+      return core.concat(extra);
+    }
+
+    function downloadTemplate(profileId, format) {
+      const profile = profileById(profileId);
+      if (format === "xlsx") {
+        toast("Template XLSX", "Di aplikasi sebenarnya file XLSX diunduh dari server. Mockup ini menyediakan CSV.", "info");
+        return;
+      }
+      const headers = templateHeaders(profile);
+      const example = profile.sample[0];
+      const row = headers.map((header) => {
+        if (header === "nama_dokumen") return example.name;
+        if (header === "jenis_dokumen") return example.type;
+        if (header === "nomor_dokumen") return example.number;
+        if (header === "pemilik") return example.owner;
+        if (header === "entitas") return example.entity;
+        if (header === "tanggal_terbit") return example.issued;
+        if (header === "tanggal_berakhir") return example.expires;
+        if (header === "catatan") return "";
+        if (header === "status_arsip") return "Aktif";
+        if (header === "nomor_kendaraan") return example.vehicleNumber || "";
+        return example.attributes[header] || "";
+      });
+      const csv = "\uFEFF" + headers.join(",") + "\n" + row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(",") + "\n";
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `template-${profile.id}.csv`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+      toast("Template diunduh", `template-${profile.id}.csv · ${headers.length} kolom`);
+    }
+
+    function buildSample(profile, withErrors) {
+      const rows = profile.sample.map((row) => ({
+        ...row,
+        attributes: { ...row.attributes },
+        errors: [],
+        warnings: []
+      }));
+
+      if (withErrors) {
+        const first = rows[0];
+        first.expires = "31/03/2027";
+        first.errors.push("tanggal_berakhir harus format YYYY-MM-DD");
+        const second = rows[1];
+        if (second) {
+          second.owner = "";
+          second.entity = "";
+          second.errors.push("isi minimal salah satu: pemilik atau entitas");
+        }
+      }
+
+      const seen = new Map();
+      rows.forEach((row) => {
+        if (row.errors.length) return;
+        const key = rowIdentity(row, profile);
+        if (!key) return;
+        if (seen.has(key)) {
+          row.errors.push(`duplikat identitas dengan baris ${seen.get(key)} di file yang sama`);
+          return;
+        }
+        seen.set(key, rows.indexOf(row) + 2);
+
+        const activeMatches = DOCS.filter((doc) => !doc.archived && docIdentity(doc) === key);
+        if (activeMatches.length > 1) {
+          row.errors.push(`identitas cocok dengan ${activeMatches.length} dokumen aktif; perpanjang manual dari detail dokumen`);
+          return;
+        }
+        const match = activeMatches[0];
+        if (match) {
+          if (row.archived) {
+            row.warnings.push(`nomor sama dengan dokumen aktif "${match.name}"; baris arsip akan ditambahkan sebagai riwayat`);
+            return;
+          }
+          if (!row.expires || !match.expires) {
+            row.warnings.push(`identitas sama dengan dokumen aktif "${match.name}"; isi tanggal berakhir baru untuk memperpanjang`);
+            return;
+          }
+          if (row.expires > match.expires) {
+            row.renewalId = match.id;
+            row.warnings.push(`akan diperpanjang: "${match.name}" ${fmtDate(match.expires)} → ${fmtDate(row.expires)}`);
+          } else {
+            row.errors.push(`tanggal berakhir baru harus setelah ${fmtDate(match.expires)} milik dokumen aktif "${match.name}"`);
+          }
+          return;
+        }
+
+        const archivedMatch = DOCS.find((doc) => doc.archived && docIdentity(doc) === key);
+        if (archivedMatch) row.warnings.push(`nomor sama dengan dokumen arsip "${archivedMatch.name}"`);
+      });
+
+      const fileName = withErrors ? `impor-${profile.id}-perlu-perbaikan.csv` : `impor-${profile.id}.csv`;
+      return { name: fileName, size: withErrors ? "2,1 KB" : "1,8 KB", rows };
+    }
+
+    function openImport() {
+      importState = { step: "pick", profileId: null, file: null, importing: false };
+      renderImport();
+      const dialog = $("#importDialog");
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    }
+
+    function closeImport() {
+      const dialog = $("#importDialog");
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+      importState = null;
+    }
+
+    function stepBar(active) {
+      const steps = [["1", "Pilih kelompok"], ["2", "Pratinjau"], ["3", "Selesai"]];
+      const activeIndex = active === "pick" ? 0 : active === "preview" ? 1 : 2;
+      return `<div class="steps">${steps.map((step, index) => `
+        ${index > 0 ? '<span class="step-line"></span>' : ""}
+        <span class="step ${index < activeIndex ? "done" : ""} ${index === activeIndex ? "active" : ""}"><span class="step-num">${index < activeIndex ? "✓" : step[0]}</span>${step[1]}</span>`).join("")}</div>`;
+    }
+
+    function renderImport() {
+      const dialog = $("#importDialog");
+      if (!importState) return;
+
+      if (importState.step === "pick") {
+        const profile = importState.profileId ? profileById(importState.profileId) : null;
+        dialog.innerHTML = `
+          <div class="modal-header">
+            <div class="modal-title-icon">${ICONS.upload}</div>
+            <div><h2 id="importTitle">Impor dokumen</h2><p>Pilih kelompok dokumen, unduh template dengan kolom yang tepat, lalu unggah file yang sudah diisi.</p></div>
+            <button class="icon-button modal-close" data-action="close" aria-label="Tutup">${ICONS.close}</button>
+          </div>
+          ${stepBar("pick")}
+          <div class="modal-content">
+            <div class="section-label">1 · Kelompok dokumen</div>
+            <div class="profile-grid">
+              ${PROFILES.map((item) => `
+                <button class="profile-card ${profile && profile.id === item.id ? "selected" : ""}" data-action="select-profile" data-id="${item.id}">
+                  <div class="profile-card-top"><strong>${esc(item.label)}</strong><span class="status-badge status-neutral">${item.specialCount ? item.specialCount + " kolom khusus" : "tanpa kolom khusus"}</span></div>
+                  <p>${esc(item.description)}</p>
+                  <small>Jenis default: ${esc(item.defaultType)}</small>
+                </button>`).join("")}
+            </div>
+
+            ${profile ? `
+              <div class="section-label">2 · Template ${esc(profile.label)}</div>
+              <div class="template-row">
+                <span>Kolom inti ${9 + profile.attributes.length + (profile.id === "vehicle" ? 1 : 0)} kolom. Header wajib snake_case dan lengkap.</span>
+                <button class="button button-sm" data-action="download-csv" data-id="${profile.id}">${ICONS.download} CSV</button>
+                <button class="button button-sm" data-action="download-xlsx" data-id="${profile.id}">XLSX</button>
+              </div>
+
+              <div class="section-label">3 · File yang sudah diisi</div>
+              <div class="dropzone">
+                <div class="dz-icon">${ICONS.upload}</div>
+                <strong>Unggah CSV atau XLSX</strong>
+                <p>Maksimal 10 MB dan 1.000 baris. Parsing terjadi di browser; isi file tidak dikirim ke pihak ketiga. Mockup ini memakai contoh file agar alurnya bisa dicoba.</p>
+                <div class="sample-actions">
+                  <button class="button button-primary button-sm" data-action="sample-valid">Gunakan contoh valid (${profile.sample.length} baris)</button>
+                  <button class="button button-sm" data-action="sample-error">Contoh dengan error</button>
+                </div>
+              </div>
+              <div class="notice" style="margin-top:12px">${ICONS.info}<span>Satu file hanya memakai satu kelompok. Nomor yang cocok dengan dokumen aktif dan memiliki tanggal berakhir lebih baru akan menjadi perpanjangan; duplikat di dalam file yang sama tetap diblokir.</span></div>
+            ` : `<div class="notice" style="margin-top:16px">${ICONS.info}<span>Pilih salah satu kelompok di atas untuk melihat template dan contoh file.</span></div>`}
+          </div>
+          <div class="modal-actions">
+            <span class="action-note">${profile ? "CSV memakai koma, UTF-8, dan mendukung tanda kutip." : "Tips: STNK dan NIB punya kolom khusus yang berbeda."}</span>
+            <button class="button" data-action="close">Batal</button>
+          </div>`;
+        return;
+      }
+
+      if (importState.step === "preview") {
+        const profile = profileById(importState.profileId);
+        const { file } = importState;
+        const valid = file.rows.filter((row) => !row.errors.length);
+        const errorCount = file.rows.filter((row) => row.errors.length).length;
+        const warnCount = file.rows.filter((row) => row.warnings.length).length;
+        const renewalCount = file.rows.filter((row) => row.renewalId).length;
+        const canImport = valid.length > 0 && errorCount === 0 && !importState.importing;
+        const issues = file.rows.flatMap((row, index) => [
+          ...row.errors.map((message) => ({ type: "error", text: `Baris ${index + 2}: ${message}` })),
+          ...row.warnings.map((message) => ({ type: "warn", text: `Baris ${index + 2}: ${message}` }))
+        ]);
+
+        dialog.innerHTML = `
+          <div class="modal-header">
+            <div class="modal-title-icon">${ICONS.file}</div>
+            <div><h2 id="importTitle">Pratinjau impor</h2><p>${esc(profile.label)} · periksa baris baru, perpanjangan, dan error sebelum menyimpan.</p></div>
+            <button class="icon-button modal-close" data-action="close" aria-label="Tutup">${ICONS.close}</button>
+          </div>
+          ${stepBar("preview")}
+          <div class="modal-content">
+            <div class="file-summary">
+              <span class="item-avatar">CSV</span>
+              <div><strong>${esc(file.name)}</strong><small>${esc(file.size)} · ${file.rows.length} baris data · template ${esc(profile.label)}</small></div>
+              <div class="counts">
+                <span class="count-chip count-ok">✓ ${valid.length} valid</span>
+                <span class="count-chip count-error">✕ ${errorCount} error</span>
+                <span class="count-chip count-warn">! ${warnCount} peringatan</span>${renewalCount ? `<span class="count-chip count-ok">↻ ${renewalCount} perpanjangan</span>` : ""}
+              </div>
+            </div>
+
+            ${errorCount ? `<div class="alert alert-danger" style="margin-top:12px">${ICONS.alert}<span><strong>Impor dinonaktifkan.</strong> Perbaiki baris yang bermasalah di file, lalu unggah ulang. Tidak ada baris yang tersimpan.</span></div>` : renewalCount ? `<div class="alert alert-warning" style="margin-top:12px">${ICONS.info}<span><strong>${renewalCount} baris akan memperpanjang dokumen aktif.</strong> Tanggal berakhir diperbarui, riwayat perpanjangan tercatat, dan pengingat dijadwalkan ulang — bukan membuat nomor duplikat.</span></div>` : warnCount ? `<div class="alert alert-warning" style="margin-top:12px">${ICONS.alert}<span><strong>Ada peringatan.</strong> Periksa setiap baris sebelum menyimpan; peringatan tidak memblokir impor.</span></div>` : `<div class="alert alert-success" style="margin-top:12px">${ICONS.check}<span><strong>Semua baris siap diimpor.</strong> Seluruh batch disimpan dalam satu transaksi.</span></div>`}
+
+            <div class="preview-wrap">
+              <table class="preview-table">
+                <thead><tr><th>#</th><th>Nama</th><th>Nomor</th><th>Pemilik / entitas</th><th>Berakhir</th><th>Status</th><th>Masalah</th></tr></thead>
+                <tbody>
+                  ${file.rows.map((row, index) => `
+                    <tr class="${row.errors.length ? "row-error" : row.warnings.length ? "row-warn" : ""}">
+                      <td>${index + 2}</td>
+                      <td><strong>${esc(row.name)}</strong><small>${esc(row.type)}</small></td>
+                      <td>${esc(row.number || row.vehicleNumber || row.attributes.nib || row.attributes.nomor_polis || row.attributes.nomor_sertifikat || "—")}</td>
+                      <td>${esc(row.owner || row.entity || "—")}</td>
+                      <td>${esc(row.expires || "—")}</td>
+                      <td>${row.archived ? "Arsip" : "Aktif"}</td>
+                      <td>${row.errors.length ? `<span class="status-badge status-danger">Error</span>` : row.renewalId ? `<span class="status-badge status-renew">Perpanjang</span>` : row.warnings.length ? `<span class="status-badge status-warning">Peringatan</span>` : `<span class="status-badge status-success">Baru</span>`}</td>
+                    </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+
+            ${issues.length ? `<div class="issues">${issues.map((issue) => `<div class="issue ${issue.type === "error" ? "issue-error" : "issue-warn"}">${ICONS.alert}<span>${esc(issue.text)}</span></div>`).join("")}</div>` : ""}
+          </div>
+          <div class="modal-actions">
+            <span class="action-note">${errorCount ? "Impor nonaktif sampai semua error diperbaiki." : renewalCount ? "Baris bertanda perpanjang hanya memperbarui masa berlaku dan menambah riwayat." : "Satu RPC transaksional · satu audit batch."}</span>
+            <button class="button" data-action="back">${ICONS.back} Ganti file</button>
+            <button class="button button-primary" data-action="confirm-import" ${canImport ? "" : "disabled"}>${errorCount ? "Perbaiki error untuk impor" : importState.importing ? "Mengimpor..." : `Impor ${valid.length} dokumen`}</button>
+          </div>`;
+        return;
+      }
+
+      const profile = profileById(importState.profileId);
+      dialog.innerHTML = `
+        <div class="modal-header">
+          <div class="modal-title-icon">${ICONS.check}</div>
+          <div><h2 id="importTitle">Impor selesai</h2><p>${esc(profile.label)} · seluruh batch tersimpan.</p></div>
+          <button class="icon-button modal-close" data-action="close" aria-label="Tutup">${ICONS.close}</button>
+        </div>
+        ${stepBar("done")}
+        <div class="modal-content">
+          <div class="done-state">
+            <div class="done-check">${ICONS.check}</div>
+            <h3>${importState.importedCount} baris berhasil diproses</h3>
+            <p>Baris baru ditambahkan; baris perpanjangan hanya memperbarui tanggal berakhir dan menambah riwayat. Daftar dimuat ulang satu kali dan satu catatan audit batch dibuat.</p>
+            <div class="done-facts">
+              <span class="fact"><strong>${esc(profile.label)}</strong></span>
+              <span class="fact"><strong>${importState.createdCount}</strong> baru</span>
+              <span class="fact"><strong>${importState.renewedCount}</strong> diperpanjang</span>
+              <span class="fact">1 audit batch · 1 refresh</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions"><span class="action-note">Atribut khusus ikut tersimpan dan tampil di detail dokumen.</span><button class="button button-primary" data-action="close">Lihat daftar</button></div>`;
+    }
+
+    function loadSample(withErrors) {
+      if (!importState || !importState.profileId) return;
+      importState.file = buildSample(profileById(importState.profileId), withErrors);
+      importState.step = "preview";
+      renderImport();
+    }
+
+    async function confirmImport() {
+      if (!importState || !importState.file || importState.importing) return;
+      const profile = profileById(importState.profileId);
+      const validRows = importState.file.rows.filter((row) => !row.errors.length);
+      if (!validRows.length || importState.file.rows.some((row) => row.errors.length)) return;
+
+      importState.importing = true;
+      renderImport();
+      await new Promise((resolve) => setTimeout(resolve, 900));
+
+      let createdCount = 0;
+      let renewedCount = 0;
+      validRows.forEach((row, index) => {
+        if (row.renewalId) {
+          const target = DOCS.find((doc) => doc.id === row.renewalId && !doc.archived);
+          if (target) {
+            const previousExpiry = target.expires || "";
+            target.expires = row.expires;
+            target.renewals = [{
+              id: "ren-imp-" + Date.now() + "-" + index,
+              previousExpiry,
+              newExpiry: row.expires,
+              note: "Diperpanjang melalui impor dokumen",
+              changedAt: "2026-11-29"
+            }, ...(target.renewals || [])];
+            renewedCount += 1;
+            return;
+          }
+        }
+        DOCS.unshift({
+          id: "imp-" + Date.now() + "-" + index,
+          name: row.name,
+          profile: profile.id,
+          type: row.type,
+          number: row.number || "",
+          vehicleNumber: row.vehicleNumber || "",
+          owner: row.owner,
+          entity: row.entity,
+          issued: row.issued,
+          expires: row.expires,
+          archived: row.archived,
+          attributes: { ...row.attributes },
+          renewals: []
+        });
+        createdCount += 1;
+      });
+
+      importState.importing = false;
+      importState.importedCount = validRows.length;
+      importState.createdCount = createdCount;
+      importState.renewedCount = renewedCount;
+      importState.step = "done";
+      renderImport();
+      renderTable();
+      toast(`${createdCount} baru · ${renewedCount} diperpanjang`, `Kelompok ${profile.label} · satu audit batch`, "");
+    }
+
+    document.addEventListener("click", (event) => {
+      const action = event.target.closest("[data-action]");
+      if (action) {
+        const type = action.dataset.action;
+        if (type === "close") closeImport();
+        if (type === "select-profile") { importState.profileId = action.dataset.id; importState.file = null; renderImport(); }
+        if (type === "download-csv") downloadTemplate(action.dataset.id, "csv");
+        if (type === "download-xlsx") downloadTemplate(action.dataset.id, "xlsx");
+        if (type === "sample-valid") loadSample(false);
+        if (type === "sample-error") loadSample(true);
+        if (type === "back") { importState.step = "pick"; importState.file = null; renderImport(); }
+        if (type === "confirm-import") void confirmImport();
+        return;
+      }
+
+      const renewAction = event.target.closest("[data-renew]");
+      if (renewAction) { openRenewal(renewAction.dataset.renew); return; }
+
+      const renewSave = event.target.closest("[data-renew-save]");
+      if (renewSave) { saveRenewal(renewSave.dataset.renewSave); return; }
+
+      const renewBack = event.target.closest("[data-renew-back]");
+      if (renewBack) { openDetail(renewBack.dataset.renewBack); return; }
+
+      const detailRow = event.target.closest("[data-detail]");
+      if (detailRow) { openDetail(detailRow.dataset.detail); return; }
+
+      if (event.target.closest("[data-close-detail]")) { $("#detailDialog").close(); return; }
+
+      const nav = event.target.closest("[data-nav]");
+      if (nav) toast("Mockup", "Halaman ini tidak disimulasikan. Fokus mockup ada pada alur impor dokumen.", "info");
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const row = event.target.closest && event.target.closest("[data-detail]");
+      if (row && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        openDetail(row.dataset.detail);
+      }
+    });
+
+    $("#openImport").addEventListener("click", openImport);
+    $("#searchInput").addEventListener("input", (event) => { state.query = event.target.value; renderTable(); });
+    $("#profileFilter").addEventListener("change", (event) => { state.profile = event.target.value; renderTable(); });
+    document.querySelectorAll(".stat-card[data-card]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const value = card.dataset.card === "all" ? "" : card.dataset.card;
+        state.card = state.card === value ? "" : value;
+        syncStatCards();
+        renderTable();
+      });
+    });
+    $("#exportCsv").addEventListener("click", () => toast("Ekspor CSV", "CSV generik tetap tersedia dan memuat kolom kelompok serta atribut.", "info"));
+    $("#themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      $("#themeToggle").textContent = next === "dark" ? "☀" : "◐";
+    });
+
+    $("#profileFilter").innerHTML = '<option value="">Semua kelompok</option>' + PROFILES.map((profile) => `<option value="${profile.id}">${profile.label}</option>`).join("");
+    syncStatCards();
+    renderTable();
+  </script>
+</body>
+</html>

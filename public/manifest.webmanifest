@@ -1,0 +1,14 @@
+{
+  "name": "GAHub — General Affair Workspace",
+  "short_name": "GAHub",
+  "description": "Workspace pribadi untuk pekerjaan General Affair.",
+  "lang": "id-ID",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#f5f6f8",
+  "icons": [
+    { "src": "/gahub-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>GAHub — Mockup Inventaris Multi-Lokasi</title>
+  <style>
+    :root {
+      --app-bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --surface-hover: #f2f5f8;
+      --border: #e5e9ef;
+      --border-strong: #d6dde7;
+      --text: #1d2939;
+      --muted: #667085;
+      --faint: #98a2b3;
+      --accent: #234f7d;
+      --accent-hover: #193e67;
+      --accent-soft: #edf3f9;
+      --accent-border: #d6e3f1;
+      --success: #157347;
+      --success-soft: #eaf6ef;
+      --warning: #9a6700;
+      --warning-soft: #fff5db;
+      --danger: #b42318;
+      --danger-soft: #fef0ef;
+      --info: #175cd3;
+      --info-soft: #eff6ff;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
+      --shadow-md: 0 12px 32px rgba(16, 24, 40, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      font-family: var(--font-family-body, "Figtree", "Segoe UI", sans-serif);
+      color: var(--text);
+      background: var(--app-bg);
+      font-synthesis: none;
+    }
+
+    [data-theme="dark"] {
+      --app-bg: #0f1720;
+      --surface: #151f2b;
+      --surface-muted: #111a24;
+      --surface-hover: #1c2937;
+      --border: #2a3745;
+      --border-strong: #3a4a5a;
+      --text: #e7edf5;
+      --muted: #a7b3c2;
+      --faint: #748397;
+      --accent: #78a8dd;
+      --accent-hover: #a4c6ec;
+      --accent-soft: #1b3048;
+      --accent-border: #2d4a69;
+      --success: #6ed39a;
+      --success-soft: #173a2a;
+      --warning: #f2c15d;
+      --warning-soft: #3b3017;
+      --danger: #f79a91;
+      --danger-soft: #40201f;
+      --info: #84b6ff;
+      --info-soft: #192e4b;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.18);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.32);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--app-bg); }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      outline-offset: 2px;
+    }
+    .icon { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-sm { width: 15px; height: 15px; }
+    .icon-lg { width: 22px; height: 22px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .app-shell { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px 16px;
+      z-index: 30;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 10px 24px; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: var(--accent); color: #fff; font-weight: 800; letter-spacing: -0.04em; box-shadow: var(--shadow-sm); }
+    .brand-copy strong { display: block; font-size: 18px; letter-spacing: -0.04em; }
+    .brand-copy span { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .workspace-switcher { display: flex; align-items: center; gap: 10px; padding: 10px; margin: 0 2px 24px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-muted); }
+    .workspace-avatar { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 750; font-size: 12px; }
+    .workspace-switcher strong { display: block; font-size: 12px; }
+    .workspace-switcher span { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .workspace-switcher .icon { margin-left: auto; color: var(--faint); }
+    .nav-section { margin-bottom: 22px; }
+    .nav-section-label { padding: 0 12px; margin-bottom: 8px; color: var(--faint); font-size: 10px; font-weight: 750; letter-spacing: 0.12em; }
+    .nav-item { width: 100%; display: flex; align-items: center; gap: 11px; padding: 10px 12px; margin: 2px 0; border: 0; border-radius: 9px; background: transparent; color: var(--muted); text-align: left; font-size: 13px; font-weight: 600; }
+    .nav-item:hover { background: var(--surface-hover); color: var(--text); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); }
+    .nav-item.active .icon { stroke-width: 2; }
+    .nav-item .nav-count { margin-left: auto; min-width: 22px; padding: 2px 6px; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 10px; text-align: center; }
+    .sidebar-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
+    .user-card { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; }
+    .user-avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-hover); color: var(--accent); font-size: 12px; font-weight: 750; }
+    .user-card strong { display: block; font-size: 12px; }
+    .user-card span { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .user-card .icon { margin-left: auto; color: var(--faint); }
+
+    .main-shell { min-width: 0; }
+    .topbar { height: 66px; display: flex; align-items: center; gap: 16px; padding: 0 30px; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 20; }
+    .breadcrumb { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+    .breadcrumb strong { color: var(--text); font-weight: 650; }
+    .topbar-spacer { flex: 1; }
+    .demo-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid var(--accent-border); border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; }
+    .demo-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .icon-button { width: 36px; height: 36px; display: inline-grid; place-items: center; padding: 0; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--muted); }
+    .icon-button:hover { background: var(--surface-hover); color: var(--text); }
+    .text-button { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 6px 4px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .text-button:hover { color: var(--text); }
+    .mobile-menu { display: none; }
+
+    .main-content { padding: 30px; max-width: 1540px; margin: 0 auto; }
+    .page-stack { display: flex; flex-direction: column; gap: 22px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .eyebrow { margin-bottom: 7px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 0.13em; }
+    h1 { margin: 0; font-size: clamp(25px, 3vw, 32px); line-height: 1.15; letter-spacing: -0.045em; }
+    .page-description { max-width: 680px; margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 9px 13px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text); font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: var(--shadow-sm); }
+    .button:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .button-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .button-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    [data-theme="dark"] .button-primary { color: #0d1c2b; }
+    .button-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 25%, var(--border)); }
+    .button-danger:hover { background: var(--danger-soft); }
+    .button-quiet { border-color: transparent; background: transparent; box-shadow: none; color: var(--muted); }
+    .button-sm { min-height: 32px; padding: 6px 10px; font-size: 11px; }
+
+    .mini-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .stat-card { display: flex; gap: 13px; align-items: flex-start; padding: 17px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
+    .stat-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+    .stat-icon.success { color: var(--success); background: var(--success-soft); }
+    .stat-icon.warning { color: var(--warning); background: var(--warning-soft); }
+    .stat-icon.info { color: var(--info); background: var(--info-soft); }
+    .stat-copy { min-width: 0; }
+    .stat-label { color: var(--muted); font-size: 11px; font-weight: 650; }
+    .stat-value { margin-top: 4px; font-size: 25px; line-height: 1; font-weight: 780; letter-spacing: -0.04em; }
+    .stat-note { margin-top: 7px; color: var(--faint); font-size: 10px; }
+
+    .panel { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .tabs { display: flex; align-items: center; gap: 4px; padding: 6px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); width: fit-content; }
+    .tab { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .tab:hover { background: var(--surface-hover); color: var(--text); }
+    .tab.active { background: var(--accent-soft); color: var(--accent); }
+    .tab-count { min-width: 19px; padding: 2px 5px; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 9px; text-align: center; }
+
+    .table-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+    .toolbar-title { min-width: 130px; }
+    .toolbar-title h2 { margin: 0; font-size: 14px; letter-spacing: -0.02em; }
+    .toolbar-title p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+    .toolbar-spacer { flex: 1; }
+    .search-field { position: relative; width: min(300px, 32vw); }
+    .search-field .icon { position: absolute; top: 50%; left: 11px; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+    .search-field input { width: 100%; height: 36px; padding: 8px 11px 8px 35px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-muted); color: var(--text); font-size: 11px; }
+    .search-field input::placeholder { color: var(--faint); }
+    .filter-select { height: 36px; min-width: 138px; padding: 7px 30px 7px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-muted); color: var(--muted); font-size: 11px; }
+    .filter-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-muted); color: var(--muted); font-size: 10px; font-weight: 650; }
+    .filter-chip strong { color: var(--text); }
+    .movement-state { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px; font-size: 9px; font-weight: 750; white-space: nowrap; }
+    .movement-state.slow { color: var(--warning); background: var(--warning-soft); }
+    .movement-state.normal { color: var(--muted); background: var(--surface-hover); }
+    .movement-state.none { color: var(--faint); background: var(--surface-muted); border: 1px dashed var(--border-strong); }
+    .movement-date { display: block; margin-top: 5px; color: var(--faint); font-size: 9px; white-space: nowrap; }
+    .table-wrap { overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; min-width: 1050px; }
+    .data-table th { padding: 11px 16px; border-bottom: 1px solid var(--border); background: var(--surface-muted); color: var(--faint); text-align: left; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .data-table td { padding: 15px 16px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 11px; vertical-align: middle; }
+    .data-table tbody tr:last-child td { border-bottom: 0; }
+    .data-table tbody tr { transition: background 120ms ease; }
+    .data-table tbody tr:hover { background: var(--surface-muted); }
+    .primary-cell { display: flex; align-items: center; gap: 11px; min-width: 215px; }
+    .item-avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 800; }
+    .item-avatar.apd { background: var(--success-soft); color: var(--success); }
+    .item-avatar.atk { background: var(--info-soft); color: var(--info); }
+    .primary-cell strong { display: block; color: var(--text); font-size: 12px; font-weight: 700; }
+    .primary-cell span { display: block; margin-top: 4px; color: var(--faint); font-size: 10px; }
+    .code-pill { display: inline-block; padding: 4px 7px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-muted); color: var(--muted); font-family: "Cascadia Mono", "Segoe UI Mono", monospace; font-size: 9px; }
+    .stock-total { color: var(--text); font-size: 13px; font-weight: 750; }
+    .stock-total small { margin-left: 3px; color: var(--faint); font-size: 9px; font-weight: 600; }
+    .location-stack { display: flex; flex-wrap: wrap; gap: 5px; min-width: 280px; }
+    .balance-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 7px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-muted); color: var(--muted); font-size: 9px; }
+    .balance-chip:hover { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+    .balance-chip strong { color: var(--text); font-size: 10px; }
+    .balance-chip.empty strong { color: var(--faint); }
+    .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px; font-size: 9px; font-weight: 750; white-space: nowrap; }
+    .status-badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .status-success { color: var(--success); background: var(--success-soft); }
+    .status-warning { color: var(--warning); background: var(--warning-soft); }
+    .status-danger { color: var(--danger); background: var(--danger-soft); }
+    .status-info { color: var(--info); background: var(--info-soft); }
+    .status-neutral { color: var(--muted); background: var(--surface-hover); }
+    .row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+    .row-action { width: 29px; height: 29px; display: grid; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--faint); }
+    .row-action:hover { border-color: var(--border); background: var(--surface); color: var(--accent); }
+    .table-footer { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--border); color: var(--faint); font-size: 10px; }
+    .table-footer strong { color: var(--muted); }
+    .table-footer .footer-legend { margin-left: auto; display: flex; gap: 13px; }
+    .legend-dot { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .empty-state { padding: 54px 20px; text-align: center; }
+    .empty-icon { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 13px; border-radius: 14px; background: var(--surface-hover); color: var(--faint); }
+    .empty-state h3 { margin: 0; font-size: 14px; }
+    .empty-state p { max-width: 360px; margin: 7px auto 17px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+    .location-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 18px; }
+    .location-card { padding: 16px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-muted); }
+    .location-card-top { display: flex; align-items: flex-start; gap: 10px; }
+    .location-card-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+    .location-card h3 { margin: 1px 0 4px; font-size: 13px; }
+    .location-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .location-card .status-badge { margin-left: auto; }
+    .location-metrics { display: flex; gap: 22px; margin: 18px 0; }
+    .location-metrics strong { display: block; font-size: 18px; letter-spacing: -0.03em; }
+    .location-metrics span { display: block; margin-top: 3px; color: var(--faint); font-size: 9px; }
+    .location-card-footer { display: flex; gap: 6px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+    .movement-badge { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--text); }
+    .movement-icon { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; }
+    .movement-icon.in { background: var(--success-soft); color: var(--success); }
+    .movement-icon.out { background: var(--danger-soft); color: var(--danger); }
+    .movement-icon.adjustment { background: var(--warning-soft); color: var(--warning); }
+    .movement-icon.transfer { background: var(--info-soft); color: var(--info); }
+    .movement-qty { color: var(--text); font-weight: 750; }
+    .movement-qty.positive { color: var(--success); }
+    .movement-qty.negative { color: var(--danger); }
+    .movement-note { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .actor-stack { display: flex; align-items: center; gap: 7px; }
+    .actor-dot { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-hover); color: var(--accent); font-size: 9px; font-weight: 750; }
+
+    dialog { width: min(620px, calc(100vw - 32px)); max-height: calc(100vh - 40px); padding: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); box-shadow: var(--shadow-md); overflow: auto; }
+    dialog.modal-large { width: min(900px, calc(100vw - 32px)); }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(2px); }
+    .modal-header { display: flex; align-items: flex-start; gap: 13px; padding: 20px 22px; border-bottom: 1px solid var(--border); }
+    .modal-title-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: var(--accent-soft); color: var(--accent); }
+    .modal-header h2 { margin: 0; font-size: 17px; letter-spacing: -0.025em; }
+    .modal-header p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .modal-close { margin-left: auto; }
+    .modal-content { padding: 20px 22px; }
+    .modal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 16px 22px; border-top: 1px solid var(--border); background: var(--surface-muted); }
+    .modal-actions .action-note { margin-right: auto; color: var(--faint); font-size: 10px; }
+    .form-stack { display: flex; flex-direction: column; gap: 15px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: var(--muted); font-size: 10px; font-weight: 750; }
+    .field label .required { color: var(--danger); }
+    .field input, .field select, .field textarea { width: 100%; min-height: 39px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-muted); color: var(--text); font-size: 12px; }
+    .field textarea { min-height: 72px; resize: vertical; }
+    .field-hint { color: var(--faint); font-size: 9px; line-height: 1.5; }
+    .form-error { display: none; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--danger) 25%, var(--border)); border-radius: 8px; background: var(--danger-soft); color: var(--danger); font-size: 11px; line-height: 1.5; }
+    .form-error.visible { display: block; }
+    .transfer-visual { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--accent-border); border-radius: 11px; background: var(--accent-soft); }
+    .transfer-node { min-width: 0; }
+    .transfer-node span { display: block; color: var(--muted); font-size: 9px; }
+    .transfer-node strong { display: block; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+    .transfer-arrow { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
+    .preview-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 13px; border: 1px dashed var(--border-strong); border-radius: 9px; color: var(--muted); font-size: 10px; }
+    .preview-strip strong { color: var(--text); }
+
+    .detail-summary { display: grid; grid-template-columns: 1.25fr repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .detail-metric { padding: 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-muted); }
+    .detail-metric.primary { background: var(--accent-soft); border-color: var(--accent-border); }
+    .detail-metric span { display: block; color: var(--muted); font-size: 9px; }
+    .detail-metric strong { display: block; margin-top: 5px; font-size: 20px; letter-spacing: -0.035em; }
+    .detail-metric.primary strong { color: var(--accent); }
+    .detail-section { margin-top: 18px; }
+    .detail-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .detail-section-heading h3 { margin: 0; font-size: 12px; }
+    .detail-section-heading span { color: var(--faint); font-size: 9px; }
+    .location-balance-list { display: flex; flex-direction: column; gap: 8px; }
+    .location-balance-row { display: grid; grid-template-columns: 130px minmax(0, 1fr) 90px; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 9px; }
+    .location-balance-name { display: flex; align-items: center; gap: 7px; min-width: 0; color: var(--text); font-size: 10px; font-weight: 700; }
+    .location-balance-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .balance-track { height: 7px; border-radius: 999px; background: var(--surface-hover); overflow: hidden; }
+    .balance-fill { height: 100%; border-radius: inherit; background: var(--accent); }
+    .balance-fill.warning { background: var(--warning); }
+    .balance-fill.danger { background: var(--danger); }
+    .location-balance-qty { text-align: right; color: var(--text); font-size: 11px; font-weight: 750; }
+    .location-balance-qty small { color: var(--faint); font-size: 9px; font-weight: 500; }
+    .history-list { display: flex; flex-direction: column; }
+    .history-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
+    .history-row:first-child { border-top: 0; }
+    .history-row strong { display: block; font-size: 10px; }
+    .history-row p { margin: 3px 0 0; color: var(--muted); font-size: 9px; }
+    .history-time { text-align: right; color: var(--faint); font-size: 9px; white-space: nowrap; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .toast-region { position: fixed; right: 22px; bottom: 22px; z-index: 100; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast { display: flex; align-items: flex-start; gap: 10px; width: min(360px, calc(100vw - 32px)); padding: 13px 14px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); box-shadow: var(--shadow-md); animation: toast-in 160ms ease-out; pointer-events: auto; }
+    .toast-icon { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: var(--success-soft); color: var(--success); }
+    .toast.error .toast-icon { background: var(--danger-soft); color: var(--danger); }
+    .toast strong { display: block; font-size: 11px; }
+    .toast p { margin: 3px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .toast-close { margin-left: auto; border: 0; background: transparent; color: var(--faint); padding: 0; }
+    @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .mobile-overlay { display: none; }
+    .mockup-footnote { display: flex; align-items: center; gap: 7px; color: var(--faint); font-size: 10px; }
+    .mockup-footnote .icon { width: 13px; height: 13px; }
+
+    @media (max-width: 1180px) {
+      .header-actions .button { padding-inline: 10px; }
+      .mini-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .location-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .app-shell { display: block; }
+      .sidebar { position: fixed; left: 0; top: 0; width: 252px; transform: translateX(-100%); transition: transform 180ms ease; box-shadow: var(--shadow-md); }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-overlay.visible { display: block; position: fixed; inset: 0; z-index: 25; background: rgba(15, 23, 42, 0.35); }
+      .mobile-menu { display: inline-grid; }
+      .topbar { padding: 0 18px; }
+      .breadcrumb span:first-child, .breadcrumb .icon { display: none; }
+      .main-content { padding: 22px 18px; }
+      .page-header { align-items: flex-start; flex-direction: column; }
+      .header-actions { justify-content: flex-start; }
+    }
+    @media (max-width: 680px) {
+      .topbar { gap: 8px; }
+      .demo-pill, .topbar .text-button { display: none; }
+      .main-content { padding: 18px 12px 24px; }
+      .page-stack { gap: 16px; }
+      .mini-stats { gap: 9px; }
+      .stat-card { padding: 13px; gap: 10px; }
+      .stat-icon { width: 32px; height: 32px; }
+      .stat-value { font-size: 21px; }
+      .tabs { width: 100%; }
+      .tab { flex: 1; justify-content: center; padding-inline: 8px; }
+      .table-toolbar { align-items: stretch; flex-wrap: wrap; padding: 13px; }
+      .toolbar-title { width: 100%; }
+      .toolbar-spacer { display: none; }
+      .search-field { width: 100%; }
+      .filter-select { flex: 1; min-width: 0; }
+      .table-footer { align-items: flex-start; flex-direction: column; }
+      .table-footer .footer-legend { margin-left: 0; }
+      .location-grid { grid-template-columns: 1fr; padding: 12px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .detail-summary { grid-template-columns: repeat(2, 1fr); }
+      .detail-metric.primary { grid-column: 1 / -1; }
+      .location-balance-row { grid-template-columns: 105px minmax(0, 1fr) 75px; gap: 8px; }
+      .modal-header, .modal-content { padding: 17px; }
+      .modal-actions { padding: 14px 17px; flex-wrap: wrap; }
+      .modal-actions .action-note { width: 100%; margin: 0 0 3px; }
+      .detail-actions .button { flex: 1 1 calc(50% - 7px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-file-check" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 15l2.5 2.5L16 12"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21H9.6v-.09A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.5-1H3V9.6h.09A1.7 1.7 0 0 0 4.6 8.5a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.5V3h4v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.1.4.3.8.6 1 .3.2.7.4 1.1.4h.09v4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></symbol>
+    <symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M7 21v-8h10v8M7 17h10M10 13V9h4v4"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 7h15M15 3l4 4-4 4M20 17H5M9 13l-4 4 4 4"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 3v13M7 11l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 21V8M7 13l5-5 5 5M4 3h16"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7M15 7h5M4 17h3M11 17h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m16 3 5 5L8 21H3v-5zM14 5l5 5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="brand-mark">GH</div>
+        <div class="brand-copy"><strong>GAHub</strong><span>General Affairs Hub</span></div>
+      </div>
+      <div class="workspace-switcher">
+        <div class="workspace-avatar">OP</div>
+        <div><strong>GAHub Operasional</strong><span>Workspace aktif</span></div>
+        <span data-icon="chevron-down"></span>
+      </div>
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-label">WORKSPACE</div>
+          <div class="nav-item"><span data-icon="grid"></span>Ringkasan</div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">OPERASIONAL</div>
+          <div class="nav-item"><span data-icon="file-check"></span>Legalitas &amp; STNK</div>
+          <div class="nav-item"><span data-icon="file-text"></span>Generator dokumen</div>
+          <button class="nav-item active" type="button" aria-current="page" data-tab="items"><span data-icon="package"></span>Inventaris<span class="nav-count" id="navInventoryCount">5</span></button>
+          <div class="nav-item"><span data-icon="clipboard"></span>Tugas &amp; follow-up</div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">SISTEM</div>
+          <div class="nav-item"><span data-icon="settings"></span>Pengaturan</div>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar">GA</div>
+          <div><strong>Operator</strong><span>Owner</span></div>
+          <span data-icon="more"></span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" type="button" aria-label="Buka navigasi"><span data-icon="menu"></span></button>
+        <div class="breadcrumb"><span>Workspace</span><span data-icon="chevron-down" class="icon-sm"></span><strong>Inventaris</strong></div>
+        <div class="topbar-spacer"></div>
+        <span class="demo-pill">Mockup interaktif</span>
+        <button class="text-button" id="resetDemo" type="button"><span data-icon="reset" class="icon-sm"></span>Reset demo</button>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Ganti tema"><span data-icon="moon"></span></button>
+      </header>
+
+      <div class="main-content">
+        <div class="page-stack">
+          <section class="page-header">
+            <div>
+              <div class="eyebrow">OPERASIONAL</div>
+              <h1>Inventaris multi-lokasi</h1>
+              <p class="page-description">Pantau stok barang di setiap lokasi, catat pergerakan, dan pindahkan barang tanpa kehilangan riwayat.</p>
+            </div>
+            <div class="header-actions">
+              <button class="button button-primary" type="button" data-action="movement" data-movement="in"><span data-icon="arrow-down"></span>Stok masuk</button>
+              <button class="button" type="button" data-action="movement" data-movement="out"><span data-icon="arrow-up"></span>Stok keluar</button>
+              <button class="button" type="button" data-action="movement" data-movement="transfer"><span data-icon="swap"></span>Transfer</button>
+              <button class="button" type="button" data-action="movement" data-movement="adjustment"><span data-icon="sliders"></span>Penyesuaian</button>
+            </div>
+          </section>
+
+          <section class="mini-stats" aria-label="Ringkasan inventaris" id="summaryCards"></section>
+
+          <div class="tabs" role="tablist" aria-label="Bagian inventaris">
+            <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="items"><span data-icon="package" class="icon-sm"></span>Barang<span class="tab-count" id="itemsTabCount">5</span></button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="locations"><span data-icon="warehouse" class="icon-sm"></span>Lokasi<span class="tab-count" id="locationsTabCount">3</span></button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="transactions"><span data-icon="history" class="icon-sm"></span>Transaksi<span class="tab-count" id="transactionsTabCount">6</span></button>
+          </div>
+
+          <section class="panel" id="inventoryPanel" aria-live="polite"></section>
+
+          <div class="mockup-footnote"><span data-icon="info"></span>Mockup memakai data contoh. Semua perubahan hanya berjalan di halaman ini dan tidak tersimpan ke GAHub.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+  <script>
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+    const icon = (name, className = "") => `<svg class="icon ${className}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+    const escapeHTML = (value) => String(value ?? "").replace(/[&<>'"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
+    const numberFormat = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 3 });
+    const formatQty = (value) => numberFormat.format(Math.round((Number(value) + Number.EPSILON) * 1000) / 1000);
+    const dateFormat = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    const shortDateFormat = new Intl.DateTimeFormat("id-ID", { day: "2-digit", month: "short" });
+    const todayKey = () => {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    };
+    const dateTimeFrom = (date, time) => new Date(`${date}T${time}:00`);
+    const dateDaysAgo = (days, time) => {
+      const date = new Date();
+      date.setDate(date.getDate() - days);
+      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+      return dateTimeFrom(key, time);
+    };
+    const formatTime = (date) => new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit" }).format(date).replace(".", ":");
+    const uid = (prefix) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const activeItems = () => state.items.filter(item => !item.archived);
+    const activeLocations = () => state.locations.filter(location => !location.archived);
+    const getItem = (id) => state.items.find(item => item.id === id);
+    const getLocation = (id) => state.locations.find(location => location.id === id);
+    const balanceKey = (itemId, locationId) => `${itemId}:${locationId}`;
+    const getQty = (itemId, locationId) => Number(state.balances[balanceKey(itemId, locationId)] || 0);
+    const setQty = (itemId, locationId, quantity) => { state.balances[balanceKey(itemId, locationId)] = Math.max(0, Math.round(quantity * 1000) / 1000); };
+    const getTotal = (itemId) => activeLocations().reduce((sum, location) => sum + getQty(itemId, location.id), 0);
+    const getStatus = (item) => {
+      const total = getTotal(item.id);
+      if (total <= 0) return { key: "empty", label: "Kosong", className: "status-danger" };
+      if (total <= item.minStock) return { key: "low", label: "Menipis", className: "status-warning" };
+      return { key: "safe", label: "Aman", className: "status-success" };
+    };
+    const getCirculation = (itemId) => {
+      const last = state.transactions
+        .filter(transaction => transaction.itemId === itemId && ["out", "transfer"].includes(transaction.type))
+        .sort((a, b) => b.at - a.at)[0];
+      if (!last) return { key: "none", label: "Belum bersirkulasi", className: "none", date: null, days: null };
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const lastDate = new Date(last.at);
+      lastDate.setHours(0, 0, 0, 0);
+      const days = Math.max(0, Math.round((today - lastDate) / 86400000));
+      return {
+        key: days >= 90 ? "slow" : "normal",
+        label: days >= 90 ? `Lambat · ${days} hari` : days === 0 ? "Normal · hari ini" : `Normal · ${days} hari`,
+        className: days >= 90 ? "slow" : "normal",
+        date: lastDate,
+        days
+      };
+    };
+    const itemInitials = (name) => name.split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
+    const locationName = (id) => getLocation(id)?.name || "Lokasi dihapus";
+
+    const createInitialState = () => {
+      const today = todayKey();
+      return {
+        tab: "items",
+        search: "",
+        location: "all",
+        status: "all",
+        movement: "all",
+        theme: "light",
+        items: [
+          { id: "itm-a4", code: "ATK-001", name: "Kertas A4 80 gsm", category: "ATK", unit: "rim", minStock: 20, note: "Kertas polos untuk cetak dokumen operasional.", archived: false },
+          { id: "itm-tinta", code: "ATK-002", name: "Tinta Printer Hitam", category: "ATK", unit: "botol", minStock: 8, note: "Tinta refill kompatibel printer kantor.", archived: false },
+          { id: "itm-map", code: "ATK-003", name: "Map Folder", category: "ATK", unit: "pcs", minStock: 30, note: "Map arsip warna biru.", archived: false },
+          { id: "itm-sarung", code: "APD-001", name: "Sarung Tangan Nitril", category: "APD", unit: "pasang", minStock: 25, note: "Ukuran M, kotak isi 100 pasang.", archived: false },
+          { id: "itm-lakban", code: "ATK-004", name: "Lakban 2 inci", category: "ATK", unit: "roll", minStock: 12, note: "Lakban packing bening.", archived: false }
+        ],
+        locations: [
+          { id: "gudang", code: "GDG-01", name: "Gudang Utama", description: "Penyimpanan utama dan area penerimaan barang.", archived: false },
+          { id: "kantor", code: "KTR-01", name: "Kantor", description: "Stok harian untuk kebutuhan tim dan operasional.", archived: false },
+          { id: "satelit", code: "STL-01", name: "Lokasi Satelit", description: "Titik stok pendukung di luar kantor pusat.", archived: false }
+        ],
+        balances: {
+          "itm-a4:gudang": 36, "itm-a4:kantor": 18, "itm-a4:satelit": 0,
+          "itm-tinta:gudang": 4, "itm-tinta:kantor": 3, "itm-tinta:satelit": 0,
+          "itm-map:gudang": 42, "itm-map:kantor": 26, "itm-map:satelit": 12,
+          "itm-sarung:gudang": 8, "itm-sarung:kantor": 12, "itm-sarung:satelit": 5,
+          "itm-lakban:gudang": 0, "itm-lakban:kantor": 0, "itm-lakban:satelit": 0
+        },
+        transactions: [
+          { id: "trx-1", itemId: "itm-a4", type: "in", qty: 12, locationId: "gudang", at: dateTimeFrom(today, "09:10"), note: "Penerimaan dari pemasok", actor: "Operator" },
+          { id: "trx-2", itemId: "itm-tinta", type: "out", qty: 2, locationId: "kantor", at: dateTimeFrom(today, "10:20"), note: "Kebutuhan printer lantai 2", actor: "Rina" },
+          { id: "trx-3", itemId: "itm-map", type: "in", qty: 10, locationId: "gudang", at: dateTimeFrom(today, "11:05"), note: "Penerimaan map folder", actor: "Operator" },
+          { id: "trx-4", itemId: "itm-sarung", type: "adjustment", qty: -1, locationId: "kantor", at: dateTimeFrom(today, "13:15"), note: "Koreksi hasil stok opname", actor: "Dina" },
+          { id: "trx-5", itemId: "itm-a4", type: "out", qty: 5, locationId: "kantor", at: dateTimeFrom(today, "14:40"), note: "Cetak dokumen kegiatan", actor: "Rina" },
+          { id: "trx-6", itemId: "itm-tinta", type: "in", qty: 3, locationId: "gudang", at: dateTimeFrom(today, "15:25"), note: "Refill rutin mingguan", actor: "Operator" },
+          { id: "trx-7", itemId: "itm-map", type: "transfer", qty: 8, fromLocationId: "kantor", toLocationId: "satelit", at: dateDaysAgo(124, "14:20"), note: "Distribusi terakhir ke satelit", actor: "Operator" },
+          { id: "trx-8", itemId: "itm-lakban", type: "out", qty: 6, locationId: "gudang", at: dateDaysAgo(146, "10:05"), note: "Pemakaian packing terakhir", actor: "Dina" }
+        ]
+      };
+    };
+
+    let state = createInitialState();
+
+    function hydrateIcons(root = document) {
+      $$('[data-icon]', root).forEach(element => {
+        const name = element.dataset.icon;
+        element.innerHTML = icon(name, element.classList.contains("icon-sm") ? "icon-sm" : "");
+        element.removeAttribute("data-icon");
+      });
+    }
+
+    function toast(title, message, type = "success") {
+      const element = document.createElement("div");
+      element.className = `toast ${type === "error" ? "error" : ""}`;
+      element.setAttribute("role", type === "error" ? "alert" : "status");
+      element.innerHTML = `<div class="toast-icon">${icon(type === "error" ? "alert" : "check", "icon-sm")}</div><div><strong>${escapeHTML(title)}</strong><p>${escapeHTML(message)}</p></div><button class="toast-close" type="button" aria-label="Tutup notifikasi">${icon("x", "icon-sm")}</button>`;
+      $("#toastRegion").append(element);
+      $(".toast-close", element).addEventListener("click", () => element.remove());
+      setTimeout(() => element.remove(), 4500);
+    }
+
+    function statCard(label, value, note, iconName, tone = "") {
+      return `<article class="stat-card"><div class="stat-icon ${tone}">${icon(iconName, "icon-lg")}</div><div class="stat-copy"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-note">${note}</div></div></article>`;
+    }
+
+    function renderSummary() {
+      const items = activeItems();
+      const locations = activeLocations();
+      const lowStock = items.filter(item => ["low", "empty"].includes(getStatus(item).key)).length;
+      const slowStock = items.filter(item => getCirculation(item.id).key === "slow").length;
+      const todayTransactions = state.transactions.filter(transaction => {
+        const date = transaction.at;
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}` === todayKey();
+      }).length;
+      $("#summaryCards").innerHTML = [
+        statCard("Barang aktif", items.length, `${items.filter(item => item.category === "ATK").length} ATK · ${items.filter(item => item.category !== "ATK").length} APD`, "package"),
+        statCard("Lokasi aktif", locations.length, "Saldo dipisah per lokasi", "warehouse", "info"),
+        statCard("Perlu perhatian", lowStock, `${items.filter(item => getStatus(item).key === "empty").length} kosong · ${slowStock} stok lambat`, "alert", "warning"),
+        statCard("Transaksi hari ini", todayTransactions, "Semua pergerakan tercatat", "history", "success")
+      ].join("");
+      $("#navInventoryCount").textContent = items.length;
+      $("#itemsTabCount").textContent = items.length;
+      $("#locationsTabCount").textContent = locations.length;
+      $("#transactionsTabCount").textContent = state.transactions.length;
+    }
+
+    function locationOptions(selected, includeAll = false, placeholder = "Pilih lokasi") {
+      return `${includeAll ? '<option value="all">Semua lokasi</option>' : ""}${activeLocations().map(location => `<option value="${location.id}" ${location.id === selected ? "selected" : ""}>${escapeHTML(location.name)}</option>`).join("")}${!activeLocations().length ? `<option value="">${placeholder}</option>` : ""}`;
+    }
+
+    function itemOptions(selected, placeholder = "Pilih barang") {
+      return `<option value="">${placeholder}</option>${activeItems().map(item => `<option value="${item.id}" ${item.id === selected ? "selected" : ""}>${escapeHTML(item.name)} · ${escapeHTML(item.code)}</option>`).join("")}`;
+    }
+
+    function toolbar() {
+      const locationVisible = state.tab !== "locations";
+      const filterSelect = state.tab === "items"
+        ? `<select class="filter-select" id="statusFilter" aria-label="Filter status"><option value="all">Semua status</option><option value="safe" ${state.status === "safe" ? "selected" : ""}>Aman</option><option value="low" ${state.status === "low" ? "selected" : ""}>Menipis</option><option value="empty" ${state.status === "empty" ? "selected" : ""}>Kosong</option></select>`
+        : state.tab === "transactions"
+          ? `<select class="filter-select" id="typeFilter" aria-label="Filter jenis transaksi"><option value="all">Semua transaksi</option><option value="in" ${state.status === "in" ? "selected" : ""}>Stok masuk</option><option value="out" ${state.status === "out" ? "selected" : ""}>Stok keluar</option><option value="transfer" ${state.status === "transfer" ? "selected" : ""}>Transfer</option><option value="adjustment" ${state.status === "adjustment" ? "selected" : ""}>Penyesuaian</option></select>`
+          : `<span class="filter-chip">${icon("check", "icon-sm")}Hanya lokasi aktif</span>`;
+      const movementFilter = state.tab === "items"
+        ? `<select class="filter-select" id="movementFilter" aria-label="Filter pergerakan"><option value="all">Semua pergerakan</option><option value="slow" ${state.movement === "slow" ? "selected" : ""}>Stok lambat</option><option value="normal" ${state.movement === "normal" ? "selected" : ""}>Bersirkulasi normal</option><option value="none" ${state.movement === "none" ? "selected" : ""}>Belum bersirkulasi</option></select>`
+        : "";
+      const title = state.tab === "items" ? ["Daftar barang", `${activeItems().length} barang aktif`] : state.tab === "locations" ? ["Daftar lokasi", `${activeLocations().length} lokasi aktif`] : ["Riwayat transaksi", "Urut dari yang terbaru"];
+      const addButton = state.tab === "locations" ? `<button class="button button-primary button-sm" type="button" data-action="location-form">${icon("plus", "icon-sm")}Tambah lokasi</button>` : `<button class="button button-sm" type="button" data-action="${state.tab === "items" ? "item-form" : "movement"}" ${state.tab === "transactions" ? 'data-movement="in"' : ""}>${icon("plus", "icon-sm")}${state.tab === "items" ? "Tambah barang" : "Catat transaksi"}</button>`;
+      return `<div class="table-toolbar"><div class="toolbar-title"><h2>${title[0]}</h2><p>${title[1]}</p></div><div class="toolbar-spacer"></div><label class="search-field">${icon("search", "icon-sm")}<span class="sr-only">Cari</span><input id="searchInput" type="search" value="${escapeHTML(state.search)}" placeholder="${state.tab === "transactions" ? "Cari barang atau catatan..." : "Cari nama atau kode..."}" /></label>${locationVisible ? `<select class="filter-select" id="locationFilter" aria-label="Filter lokasi">${locationOptions(state.location, true)}</select>` : ""}${filterSelect}${movementFilter}${addButton}</div>`;
+    }
+
+    function renderItems() {
+      const query = state.search.trim().toLowerCase();
+      const rows = activeItems().filter(item => {
+        const matchesSearch = !query || `${item.name} ${item.code} ${item.category}`.toLowerCase().includes(query);
+        const matchesLocation = state.location === "all" || getQty(item.id, state.location) > 0;
+        const matchesStatus = state.status === "all" || getStatus(item).key === state.status;
+        const matchesMovement = state.movement === "all" || getCirculation(item.id).key === state.movement;
+        return matchesSearch && matchesLocation && matchesStatus && matchesMovement;
+      });
+      if (!rows.length) {
+        return `<div class="empty-state"><div class="empty-icon">${icon("search", "icon-lg")}</div><h3>Barang tidak ditemukan</h3><p>Coba ubah kata kunci atau reset filter untuk melihat semua barang.</p><button class="button button-sm" type="button" data-action="reset-filters">Reset filter</button></div>`;
+      }
+      return `<div class="table-wrap"><table class="data-table"><thead><tr><th>Barang</th><th>Kode</th><th>Stok total</th><th>Saldo per lokasi</th><th>Status</th><th>Pergerakan</th><th><span class="sr-only">Aksi</span></th></tr></thead><tbody>${rows.map(item => {
+        const status = getStatus(item);
+        const circulation = getCirculation(item.id);
+        const locations = activeLocations().filter(location => state.location === "all" || location.id === state.location);
+        const chips = locations.map(location => {
+          const qty = getQty(item.id, location.id);
+          return `<button class="balance-chip ${qty === 0 ? "empty" : ""}" type="button" data-open-item="${item.id}" title="Lihat saldo ${escapeHTML(item.name)} di ${escapeHTML(location.name)}"><span>${escapeHTML(location.name.replace("Gudang Utama", "Gudang"))}</span><strong>${formatQty(qty)}</strong></button>`;
+        }).join("");
+        return `<tr><td><div class="primary-cell"><div class="item-avatar ${item.category.toLowerCase()}">${escapeHTML(itemInitials(item.name))}</div><div><strong>${escapeHTML(item.name)}</strong><span>${escapeHTML(item.category)} · satuan ${escapeHTML(item.unit)}</span></div></div></td><td><span class="code-pill">${escapeHTML(item.code)}</span></td><td><span class="stock-total">${formatQty(getTotal(item.id))}<small>${escapeHTML(item.unit)}</small></span></td><td><div class="location-stack">${chips}</div></td><td><span class="status-badge ${status.className}">${status.label}</span></td><td><span class="movement-state ${circulation.className}">${icon("clock", "icon-sm")}${circulation.label}</span><span class="movement-date">${circulation.date ? `Terakhir ${shortDateFormat.format(circulation.date)}` : "Belum ada stok keluar/transfer"}</span></td><td><div class="row-actions"><button class="row-action" type="button" data-open-item="${item.id}" aria-label="Lihat detail ${escapeHTML(item.name)}">${icon("arrow-right", "icon-sm")}</button></div></td></tr>`;
+      }).join("")}</tbody></table></div><div class="table-footer"><span>Menampilkan <strong>${rows.length}</strong> dari ${activeItems().length} barang</span><div class="footer-legend"><span class="legend-dot" style="color:var(--success)">Aman</span><span class="legend-dot" style="color:var(--warning)">Menipis / lambat</span><span class="legend-dot" style="color:var(--danger)">Kosong</span></div></div>`;
+    }
+
+    function renderLocations() {
+      const query = state.search.trim().toLowerCase();
+      const locations = activeLocations().filter(location => !query || `${location.name} ${location.code} ${location.description}`.toLowerCase().includes(query));
+      if (!locations.length) return `<div class="empty-state"><div class="empty-icon">${icon("warehouse", "icon-lg")}</div><h3>Lokasi tidak ditemukan</h3><p>Ubah kata kunci atau tambahkan lokasi baru untuk mulai menata stok.</p><button class="button button-sm" type="button" data-action="location-form">${icon("plus", "icon-sm")}Tambah lokasi</button></div>`;
+      return `<div class="location-grid">${locations.map(location => {
+        const itemCount = activeItems().filter(item => getQty(item.id, location.id) > 0).length;
+        const lastTransaction = state.transactions.find(transaction => transaction.locationId === location.id || transaction.fromLocationId === location.id || transaction.toLocationId === location.id);
+        return `<article class="location-card"><div class="location-card-top"><div class="location-card-icon">${icon(location.id === "gudang" ? "warehouse" : "map-pin", "icon-lg")}</div><div><h3>${escapeHTML(location.name)}</h3><p><span class="code-pill">${escapeHTML(location.code)}</span></p></div><span class="status-badge status-success">Aktif</span></div><p>${escapeHTML(location.description)}</p><div class="location-metrics"><div><strong>${itemCount}</strong><span>Jenis barang</span></div><div><strong>${lastTransaction ? formatTime(lastTransaction.at) : "—"}</strong><span>Aktivitas terakhir</span></div></div><div class="location-card-footer"><button class="button button-sm" type="button" data-location-filter="${location.id}">${icon("package", "icon-sm")}Lihat barang</button><button class="button button-sm button-quiet" type="button" data-action="location-form" data-id="${location.id}">${icon("pencil", "icon-sm")}Edit</button><button class="row-action" type="button" data-action="archive" data-kind="location" data-id="${location.id}" aria-label="Arsipkan ${escapeHTML(location.name)}">${icon("archive", "icon-sm")}</button></div></article>`;
+      }).join("")}</div><div class="table-footer"><span>Lokasi yang diarsipkan tetap menyimpan riwayat transaksi.</span></div>`;
+    }
+
+    const movementMeta = {
+      in: { label: "Stok masuk", icon: "arrow-down", className: "in", positive: true },
+      out: { label: "Stok keluar", icon: "arrow-up", className: "out", positive: false },
+      adjustment: { label: "Penyesuaian", icon: "sliders", className: "adjustment", positive: false },
+      transfer: { label: "Transfer", icon: "swap", className: "transfer", positive: false }
+    };
+
+    function transactionDescription(transaction) {
+      const item = getItem(transaction.itemId);
+      if (transaction.type === "transfer") return `${escapeHTML(item?.name || "Barang dihapus")} · ${escapeHTML(locationName(transaction.fromLocationId))} → ${escapeHTML(locationName(transaction.toLocationId))}`;
+      return `${escapeHTML(item?.name || "Barang dihapus")} · ${escapeHTML(locationName(transaction.locationId))}`;
+    }
+
+    function renderTransactions() {
+      const query = state.search.trim().toLowerCase();
+      const rows = state.transactions.filter(transaction => {
+        const matchesSearch = !query || `${transactionDescription(transaction)} ${transaction.note} ${transaction.actor}`.toLowerCase().includes(query);
+        const matchesLocation = state.location === "all" || transaction.locationId === state.location || transaction.fromLocationId === state.location || transaction.toLocationId === state.location;
+        const matchesType = state.status === "all" || transaction.type === state.status;
+        return matchesSearch && matchesLocation && matchesType;
+      });
+      if (!rows.length) return `<div class="empty-state"><div class="empty-icon">${icon("history", "icon-lg")}</div><h3>Transaksi tidak ditemukan</h3><p>Belum ada transaksi yang cocok dengan filter ini.</p><button class="button button-sm" type="button" data-action="reset-filters">Reset filter</button></div>`;
+      return `<div class="table-wrap"><table class="data-table"><thead><tr><th>Transaksi</th><th>Barang &amp; lokasi</th><th>Jumlah</th><th>Catatan</th><th>Waktu</th><th>Oleh</th></tr></thead><tbody>${rows.map(transaction => {
+        const meta = movementMeta[transaction.type];
+        const positive = transaction.type === "in" || transaction.qty > 0;
+        const quantity = transaction.type === "transfer" ? `${formatQty(transaction.qty)} ${escapeHTML(getItem(transaction.itemId)?.unit || "")}` : `${transaction.qty > 0 ? "+" : ""}${formatQty(transaction.qty)} ${escapeHTML(getItem(transaction.itemId)?.unit || "")}`;
+        return `<tr><td><div class="movement-badge"><span class="movement-icon ${meta.className}">${icon(meta.icon, "icon-sm")}</span>${meta.label}</div></td><td><div class="primary-cell"><div class="primary-cell" style="min-width:0"><div><strong>${escapeHTML(getItem(transaction.itemId)?.name || "Barang dihapus")}</strong><span>${transaction.type === "transfer" ? `${escapeHTML(locationName(transaction.fromLocationId))} → ${escapeHTML(locationName(transaction.toLocationId))}` : escapeHTML(locationName(transaction.locationId))}</span></div></div></div></td><td><span class="movement-qty ${positive ? "positive" : "negative"}">${quantity}</span></td><td><div class="movement-note" title="${escapeHTML(transaction.note)}">${escapeHTML(transaction.note || "—")}</div></td><td>${shortDateFormat.format(transaction.at)}<br><span style="color:var(--text);font-weight:650">${formatTime(transaction.at)}</span></td><td><div class="actor-stack"><span class="actor-dot">${escapeHTML(transaction.actor.slice(0, 2).toUpperCase())}</span>${escapeHTML(transaction.actor)}</div></td></tr>`;
+      }).join("")}</tbody></table></div><div class="table-footer"><span>Menampilkan <strong>${rows.length}</strong> dari ${state.transactions.length} transaksi</span><span>Riwayat bersifat immutable di implementasi produksi.</span></div>`;
+    }
+
+    function render() {
+      document.documentElement.dataset.theme = state.theme;
+      $("#themeToggle").innerHTML = icon(state.theme === "light" ? "moon" : "sun");
+      $("#themeToggle").setAttribute("aria-label", state.theme === "light" ? "Aktifkan tema gelap" : "Aktifkan tema terang");
+      renderSummary();
+      $$(".tab").forEach(tab => {
+        const active = tab.dataset.tab === state.tab;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+      $("#inventoryPanel").innerHTML = `${toolbar()}${state.tab === "items" ? renderItems() : state.tab === "locations" ? renderLocations() : renderTransactions()}`;
+      const searchInput = $("#searchInput");
+      if (searchInput) {
+        searchInput.addEventListener("input", event => { state.search = event.target.value; render(); $("#searchInput").focus(); });
+      }
+      const locationFilter = $("#locationFilter");
+      if (locationFilter) locationFilter.addEventListener("change", event => { state.location = event.target.value; render(); });
+      const statusFilter = $("#statusFilter");
+      if (statusFilter) statusFilter.addEventListener("change", event => { state.status = event.target.value; render(); });
+      const movementFilter = $("#movementFilter");
+      if (movementFilter) movementFilter.addEventListener("change", event => { state.movement = event.target.value; render(); });
+      const typeFilter = $("#typeFilter");
+      if (typeFilter) typeFilter.addEventListener("change", event => { state.status = event.target.value; render(); });
+    }
+
+    function setTab(tab) {
+      state.tab = tab;
+      state.search = "";
+      state.location = "all";
+      state.status = "all";
+      state.movement = "all";
+      closeMobileMenu();
+      render();
+    }
+
+    function showModal(content, large = false) {
+      const modal = $("#modal");
+      modal.classList.toggle("modal-large", large);
+      modal.innerHTML = content;
+      hydrateIcons(modal);
+      if (!modal.open) modal.showModal();
+    }
+
+    function closeModal() {
+      const modal = $("#modal");
+      if (modal.open) modal.close();
+    }
+
+    function modalHeader(title, description, iconName) {
+      return `<div class="modal-header"><div class="modal-title-icon">${icon(iconName, "icon-lg")}</div><div><h2 id="modalTitle">${escapeHTML(title)}</h2><p>${description}</p></div><button class="icon-button modal-close" type="button" data-action="close-modal" aria-label="Tutup">${icon("x", "icon-sm")}</button></div>`;
+    }
+
+    function formError(message = "") {
+      return `<div class="form-error ${message ? "visible" : ""}" id="formError" role="alert">${escapeHTML(message)}</div>`;
+    }
+
+    function movementPreviewHTML(type, item, location, qty, adjustmentMode = "add", fromLocation, toLocation) {
+      if (!item || !qty) return `<div class="preview-strip"><span>Pratinjau saldo akan muncul setelah barang, lokasi, dan jumlah diisi.</span></div>`;
+      if (type === "transfer") {
+        if (!fromLocation || !toLocation || fromLocation === toLocation) return `<div class="preview-strip"><span>Pilih lokasi asal dan tujuan yang berbeda.</span></div>`;
+        return `<div class="transfer-visual"><div class="transfer-node"><span>Dari</span><strong>${escapeHTML(fromLocation.name)}</strong></div><div class="transfer-arrow">${icon("arrow-right", "icon-sm")}</div><div class="transfer-node"><span>Ke</span><strong>${escapeHTML(toLocation.name)}</strong></div></div><div class="preview-strip"><span>${escapeHTML(fromLocation.name)}: <strong>${formatQty(getQty(item.id, fromLocation.id))} → ${formatQty(getQty(item.id, fromLocation.id) - qty)} ${escapeHTML(item.unit)}</strong></span><span>${escapeHTML(toLocation.name)}: <strong>${formatQty(getQty(item.id, toLocation.id))} → ${formatQty(getQty(item.id, toLocation.id) + qty)} ${escapeHTML(item.unit)}</strong></span></div>`;
+      }
+      if (!location) return `<div class="preview-strip"><span>Pilih lokasi untuk melihat saldo setelah transaksi.</span></div>`;
+      const delta = type === "in" ? qty : type === "out" ? -qty : adjustmentMode === "add" ? qty : -qty;
+      return `<div class="preview-strip"><span>Saldo ${escapeHTML(location.name)}</span><span><strong>${formatQty(getQty(item.id, location.id))} → ${formatQty(getQty(item.id, location.id) + delta)} ${escapeHTML(item.unit)}</strong></span></div>`;
+    }
+
+    function openMovement(type, itemId = "", source = "page") {
+      const labels = { in: "Catat stok masuk", out: "Catat stok keluar", transfer: "Transfer barang", adjustment: "Sesuaikan stok" };
+      const descriptions = { in: "Tambahkan barang yang diterima ke satu lokasi.", out: "Kurangi barang yang benar-benar digunakan atau keluar.", transfer: "Pindahkan jumlah barang dari satu lokasi ke lokasi lain.", adjustment: "Koreksi saldo berdasarkan stok opname atau selisih fisik." };
+      showModal(`${modalHeader(labels[type], descriptions[type], movementMeta[type].icon)}<form id="modalForm" data-form="movement" data-type="${type}" data-source="${source}"><div class="modal-content"><div class="form-stack">${formError()}<div class="field full"><label for="movementItem">Barang <span class="required">*</span></label><select id="movementItem" name="itemId" required>${itemOptions(itemId)}</select></div>${type === "transfer" ? `<div class="form-grid"><div class="field"><label for="fromLocation">Dari lokasi <span class="required">*</span></label><select id="fromLocation" name="fromLocationId" required>${locationOptions("", false)}</select></div><div class="field"><label for="toLocation">Ke lokasi <span class="required">*</span></label><select id="toLocation" name="toLocationId" required>${locationOptions("", false)}</select></div></div>` : `<div class="form-grid"><div class="field"><label for="location">Lokasi <span class="required">*</span></label><select id="location" name="locationId" required>${locationOptions("", false)}</select></div><div class="field"><label for="quantity">Jumlah <span class="required">*</span></label><input id="quantity" name="quantity" type="number" min="0.001" step="0.001" placeholder="Contoh: 12" required /></div></div>${type === "adjustment" ? `<div class="field"><label for="adjustmentMode">Arah penyesuaian</label><select id="adjustmentMode" name="adjustmentMode"><option value="add">Tambah saldo</option><option value="remove">Kurangi saldo</option></select><span class="field-hint">Gunakan catatan untuk menjelaskan selisih stok.</span></div>` : ""}`}${type === "transfer" ? `<div class="field"><label for="quantity">Jumlah transfer <span class="required">*</span></label><input id="quantity" name="quantity" type="number" min="0.001" step="0.001" placeholder="Contoh: 4" required /></div>` : ""}<div id="movementPreview">${movementPreviewHTML(type, getItem(itemId), null, 0)}</div><div class="field"><label for="note">Catatan</label><textarea id="note" name="note" placeholder="Contoh: penerimaan dari pemasok, kebutuhan tim, atau hasil stok opname"></textarea></div></div></div><div class="modal-actions"><span class="action-note">Perubahan langsung pada data contoh mockup.</span><button class="button" type="button" data-action="close-modal">Batal</button><button class="button button-primary" type="submit">${icon("check", "icon-sm")}Simpan transaksi</button></div></form>`);
+      bindMovementPreview(type);
+    }
+
+    function bindMovementPreview(type) {
+      const form = $("#modalForm");
+      const update = () => {
+        const item = getItem($("#movementItem").value);
+        const qty = Number($("#quantity").value || 0);
+        if (type === "transfer") {
+          $("#movementPreview").innerHTML = movementPreviewHTML(type, item, null, qty, "add", getLocation($("#fromLocation").value), getLocation($("#toLocation").value));
+        } else {
+          $("#movementPreview").innerHTML = movementPreviewHTML(type, item, getLocation($("#location").value), qty, $("#adjustmentMode")?.value || "add");
+        }
+      };
+      ["movementItem", "location", "quantity", "adjustmentMode", "fromLocation", "toLocation"].forEach(id => {
+        const element = $(`#${id}`);
+        if (element) element.addEventListener(element.tagName === "SELECT" ? "change" : "input", update);
+      });
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        submitMovement(form, type);
+      });
+    }
+
+    function submitMovement(form, type) {
+      const formData = new FormData(form);
+      const item = getItem(String(formData.get("itemId")));
+      const qty = Number(formData.get("quantity"));
+      const location = getLocation(String(formData.get("locationId")));
+      const fromLocation = getLocation(String(formData.get("fromLocationId")));
+      const toLocation = getLocation(String(formData.get("toLocationId")));
+      const adjustmentMode = String(formData.get("adjustmentMode") || "add");
+      const note = String(formData.get("note") || "").trim();
+      let error = "";
+      if (!item) error = "Pilih barang yang akan dicatat.";
+      else if (!Number.isFinite(qty) || qty <= 0) error = "Jumlah harus lebih besar dari nol.";
+      else if (type === "transfer" && (!fromLocation || !toLocation || fromLocation.id === toLocation.id)) error = "Lokasi asal dan tujuan harus berbeda.";
+      else if (type !== "transfer" && !location) error = "Pilih lokasi transaksi.";
+      else if (["out", "transfer"].includes(type) && qty > getQty(item.id, type === "transfer" ? fromLocation.id : location.id)) error = `Stok tersedia di ${type === "transfer" ? fromLocation.name : location.name} hanya ${formatQty(getQty(item.id, type === "transfer" ? fromLocation.id : location.id))} ${item.unit}.`;
+      else if (type === "adjustment" && adjustmentMode === "remove" && qty > getQty(item.id, location.id)) error = `Pengurangan melebihi saldo yang tersedia (${formatQty(getQty(item.id, location.id))} ${item.unit}).`;
+      if (error) {
+        $("#formError").textContent = error;
+        $("#formError").classList.add("visible");
+        return;
+      }
+      if (type === "transfer") {
+        setQty(item.id, fromLocation.id, getQty(item.id, fromLocation.id) - qty);
+        setQty(item.id, toLocation.id, getQty(item.id, toLocation.id) + qty);
+        state.transactions.unshift({ id: uid("trx"), itemId: item.id, type, qty, fromLocationId: fromLocation.id, toLocationId: toLocation.id, at: new Date(), note, actor: "Operator" });
+      } else {
+        const delta = type === "in" ? qty : type === "out" ? -qty : adjustmentMode === "add" ? qty : -qty;
+        setQty(item.id, location.id, getQty(item.id, location.id) + delta);
+        state.transactions.unshift({ id: uid("trx"), itemId: item.id, type, qty: delta, locationId: location.id, at: new Date(), note, actor: "Operator" });
+      }
+      const source = form.dataset.source;
+      closeModal();
+      render();
+      toast(type === "transfer" ? "Transfer tersimpan" : `${movementMeta[type].label} tersimpan`, type === "transfer" ? `${formatQty(qty)} ${item.unit} ${item.name} dipindahkan dari ${fromLocation.name} ke ${toLocation.name}.` : `Saldo ${item.name} di ${location.name} telah diperbarui.`);
+      if (source === "detail") setTimeout(() => openDetail(item.id), 80);
+    }
+
+    function openItemForm(itemId = "") {
+      const item = getItem(itemId);
+      showModal(`${modalHeader(item ? "Edit barang" : "Tambah barang", item ? "Perbarui informasi master barang." : "Buat master barang sebelum mencatat pergerakan stok.", "package")}<form id="modalForm" data-form="item"><div class="modal-content"><div class="form-stack">${formError()}<div class="field full"><label for="itemName">Nama barang <span class="required">*</span></label><input id="itemName" name="name" value="${escapeHTML(item?.name || "")}" placeholder="Contoh: Kertas A4 80 gsm" required maxlength="120" /></div><div class="form-grid"><div class="field"><label for="itemCode">Kode barang <span class="required">*</span></label><input id="itemCode" name="code" value="${escapeHTML(item?.code || "")}" placeholder="Contoh: ATK-005" required maxlength="40" /></div><div class="field"><label for="itemCategory">Kategori <span class="required">*</span></label><select id="itemCategory" name="category"><option value="ATK" ${item?.category === "ATK" ? "selected" : ""}>ATK</option><option value="APD" ${item?.category === "APD" ? "selected" : ""}>APD</option><option value="Umum" ${item?.category === "Umum" ? "selected" : ""}>Umum</option></select></div><div class="field"><label for="itemUnit">Satuan <span class="required">*</span></label><input id="itemUnit" name="unit" value="${escapeHTML(item?.unit || "")}" placeholder="pcs, rim, botol" required maxlength="30" /></div><div class="field"><label for="itemMin">Stok minimum</label><input id="itemMin" name="minStock" type="number" min="0" step="0.001" value="${item?.minStock ?? 0}" /><span class="field-hint">Peringatan muncul saat total stok mencapai nilai ini.</span></div></div><div class="field"><label for="itemNote">Catatan</label><textarea id="itemNote" name="note" placeholder="Spesifikasi atau keterangan tambahan">${escapeHTML(item?.note || "")}</textarea></div></div></div><div class="modal-actions"><button class="button" type="button" data-action="close-modal">Batal</button><button class="button button-primary" type="submit">${icon("check", "icon-sm")}${item ? "Simpan perubahan" : "Tambah barang"}</button></div></form>`);
+      $("#modalForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const code = String(data.get("code") || "").trim();
+        const name = String(data.get("name") || "").trim();
+        const minStock = Number(data.get("minStock") || 0);
+        if (!name || !code) return showFormError("Nama dan kode barang wajib diisi.");
+        if (state.items.some(existing => existing.id !== itemId && existing.code.toLowerCase() === code.toLowerCase())) return showFormError("Kode barang sudah digunakan. Gunakan kode yang berbeda.");
+        if (!Number.isFinite(minStock) || minStock < 0) return showFormError("Stok minimum tidak boleh negatif.");
+        if (item) Object.assign(item, { name, code, category: String(data.get("category")), unit: String(data.get("unit") || "").trim(), minStock, note: String(data.get("note") || "").trim() });
+        else {
+          const id = uid("itm");
+          state.items.push({ id, name, code, category: String(data.get("category")), unit: String(data.get("unit") || "").trim(), minStock, note: String(data.get("note") || "").trim(), archived: false });
+          activeLocations().forEach(location => setQty(id, location.id, 0));
+        }
+        closeModal(); render(); toast(item ? "Barang diperbarui" : "Barang ditambahkan", item ? `Perubahan ${item.name} telah disimpan.` : `${name} siap digunakan untuk transaksi stok.`);
+      });
+    }
+
+    function openLocationForm(locationId = "") {
+      const location = getLocation(locationId);
+      showModal(`${modalHeader(location ? "Edit lokasi" : "Tambah lokasi", location ? "Perbarui informasi lokasi penyimpanan." : "Pisahkan saldo barang berdasarkan tempat penyimpanan.", "warehouse")}<form id="modalForm" data-form="location"><div class="modal-content"><div class="form-stack">${formError()}<div class="field"><label for="locationName">Nama lokasi <span class="required">*</span></label><input id="locationName" name="name" value="${escapeHTML(location?.name || "")}" placeholder="Contoh: Gudang Utama" required maxlength="100" /></div><div class="field"><label for="locationCode">Kode lokasi <span class="required">*</span></label><input id="locationCode" name="code" value="${escapeHTML(location?.code || "")}" placeholder="Contoh: GDG-02" required maxlength="30" /></div><div class="field"><label for="locationDescription">Keterangan</label><textarea id="locationDescription" name="description" placeholder="Contoh: Rak penyimpanan lantai 1">${escapeHTML(location?.description || "")}</textarea></div></div></div><div class="modal-actions"><button class="button" type="button" data-action="close-modal">Batal</button><button class="button button-primary" type="submit">${icon("check", "icon-sm")}${location ? "Simpan perubahan" : "Tambah lokasi"}</button></div></form>`);
+      $("#modalForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const name = String(data.get("name") || "").trim();
+        const code = String(data.get("code") || "").trim();
+        if (!name || !code) return showFormError("Nama dan kode lokasi wajib diisi.");
+        if (state.locations.some(existing => existing.id !== locationId && existing.code.toLowerCase() === code.toLowerCase())) return showFormError("Kode lokasi sudah digunakan. Gunakan kode yang berbeda.");
+        if (location) Object.assign(location, { name, code, description: String(data.get("description") || "").trim() });
+        else {
+          const id = uid("loc");
+          state.locations.push({ id, name, code, description: String(data.get("description") || "").trim(), archived: false });
+          activeItems().forEach(item => setQty(item.id, id, 0));
+        }
+        closeModal(); render(); toast(location ? "Lokasi diperbarui" : "Lokasi ditambahkan", `${name} siap digunakan untuk mencatat saldo.`);
+      });
+    }
+
+    function showFormError(message) {
+      const error = $("#formError");
+      error.textContent = message;
+      error.classList.add("visible");
+      error.focus();
+    }
+
+    function openDetail(itemId) {
+      const item = getItem(itemId);
+      if (!item) return;
+      const status = getStatus(item);
+      const circulation = getCirculation(item.id);
+      const maxQty = Math.max(1, ...activeLocations().map(location => getQty(item.id, location.id)));
+      const history = state.transactions.filter(transaction => transaction.itemId === item.id);
+      showModal(`${modalHeader(item.name, `${escapeHTML(item.code)} · ${escapeHTML(item.category)} · satuan ${escapeHTML(item.unit)}`, "package")}<div class="modal-content"><div class="detail-summary"><div class="detail-metric primary"><span>Total stok semua lokasi</span><strong>${formatQty(getTotal(item.id))} <small style="font-size:11px">${escapeHTML(item.unit)}</small></strong></div><div class="detail-metric"><span>Stok minimum</span><strong>${formatQty(item.minStock)}</strong></div><div class="detail-metric"><span>Lokasi terisi</span><strong>${activeLocations().filter(location => getQty(item.id, location.id) > 0).length}/${activeLocations().length}</strong></div><div class="detail-metric"><span>Status</span><strong style="font-size:14px;margin-top:9px"><span class="status-badge ${status.className}">${status.label}</span></strong></div><div class="detail-metric"><span>Sirkulasi</span><strong style="font-size:12px;margin-top:9px"><span class="movement-state ${circulation.className}">${icon("clock", "icon-sm")}${circulation.label}</span></strong><span style="margin-top:5px">${circulation.date ? shortDateFormat.format(circulation.date) : "Belum ada data"}</span></div></div>${item.note ? `<p style="margin:0 0 4px;color:var(--muted);font-size:11px;line-height:1.6">${escapeHTML(item.note)}</p>` : ""}<section class="detail-section"><div class="detail-section-heading"><h3>Saldo per lokasi</h3><span>Distribusi stok saat ini</span></div><div class="location-balance-list">${activeLocations().map(location => {
+        const qty = getQty(item.id, location.id);
+        const tone = qty === 0 ? "danger" : getTotal(item.id) <= item.minStock && qty <= item.minStock / Math.max(1, activeLocations().length) ? "warning" : "";
+        return `<div class="location-balance-row"><div class="location-balance-name">${icon("map-pin", "icon-sm")}<span>${escapeHTML(location.name)}</span></div><div class="balance-track"><div class="balance-fill ${tone}" style="width:${Math.max(0, Math.min(100, qty / maxQty * 100))}%"></div></div><div class="location-balance-qty">${formatQty(qty)} <small>${escapeHTML(item.unit)}</small></div></div>`;
+      }).join("")}</div></section><section class="detail-section"><div class="detail-section-heading"><h3>Riwayat terbaru</h3><span>${history.length} transaksi</span></div><div class="history-list">${history.length ? history.slice(0, 5).map(transaction => {
+        const meta = movementMeta[transaction.type];
+        const positive = transaction.type === "in" || transaction.qty > 0;
+        const place = transaction.type === "transfer" ? `${locationName(transaction.fromLocationId)} → ${locationName(transaction.toLocationId)}` : locationName(transaction.locationId);
+        return `<div class="history-row"><span class="movement-icon ${meta.className}">${icon(meta.icon, "icon-sm")}</span><div><strong>${meta.label} · ${escapeHTML(place)}</strong><p>${escapeHTML(transaction.note || "Tanpa catatan")}</p></div><div class="history-time">${shortDateFormat.format(transaction.at)} · ${formatTime(transaction.at)}<br><span class="movement-qty ${positive ? "positive" : "negative"}">${transaction.qty > 0 ? "+" : ""}${formatQty(transaction.qty)} ${escapeHTML(item.unit)}</span></div></div>`;
+      }).join("") : `<div class="empty-state" style="padding:24px"><p>Belum ada transaksi untuk barang ini.</p></div>`}</div></section></div><div class="modal-actions"><div class="detail-actions"><button class="button button-sm button-quiet" type="button" data-action="item-form" data-id="${item.id}">${icon("pencil", "icon-sm")}Edit</button><button class="button button-sm button-quiet" type="button" data-action="archive" data-kind="item" data-id="${item.id}">${icon("archive", "icon-sm")}Arsipkan</button></div><span class="action-note"></span><button class="button button-sm" type="button" data-action="movement" data-movement="out" data-id="${item.id}" data-source="detail">${icon("arrow-up", "icon-sm")}Keluar</button><button class="button button-sm" type="button" data-action="movement" data-movement="transfer" data-id="${item.id}" data-source="detail">${icon("swap", "icon-sm")}Transfer</button><button class="button button-primary button-sm" type="button" data-action="movement" data-movement="in" data-id="${item.id}" data-source="detail">${icon("arrow-down", "icon-sm")}Stok masuk</button></div>`, true);
+    }
+
+    function openArchiveConfirm(kind, id) {
+      const record = kind === "item" ? getItem(id) : getLocation(id);
+      if (!record) return;
+      const isItem = kind === "item";
+      showModal(`${modalHeader(`Arsipkan ${isItem ? "barang" : "lokasi"}?`, "Arsip tidak menghapus data atau riwayat transaksi.", "archive")}<form id="modalForm" data-form="archive" data-kind="${kind}" data-id="${id}"><div class="modal-content"><div class="form-stack"><div class="detail-metric"><span>${isItem ? "Barang" : "Lokasi"}</span><strong style="font-size:15px;margin-top:7px">${escapeHTML(record.name)}</strong></div><p style="margin:0;color:var(--muted);font-size:11px;line-height:1.7">${isItem ? "Barang akan disembunyikan dari daftar aktif. Saldo dan transaksi lama tetap tersimpan." : "Lokasi akan disembunyikan dari daftar aktif. Pastikan tidak ada stok yang masih perlu dipindahkan."}</p>${formError()}</div></div><div class="modal-actions"><button class="button" type="button" data-action="close-modal">Batal</button><button class="button button-danger" type="submit">${icon("archive", "icon-sm")}Arsipkan</button></div></form>`);
+      $("#modalForm").addEventListener("submit", event => {
+        event.preventDefault();
+        if (isItem && getTotal(id) > 0) return showFormError(`Barang masih memiliki ${formatQty(getTotal(id))} ${getItem(id).unit}. Pindahkan atau kurangi stok terlebih dahulu.`);
+        if (!isItem && activeItems().some(item => getQty(item.id, id) > 0)) return showFormError("Lokasi masih memiliki stok. Pindahkan semua stok sebelum mengarsipkan.");
+        record.archived = true;
+        closeModal(); render(); toast(`${isItem ? "Barang" : "Lokasi"} diarsipkan`, `${record.name} tidak lagi tampil sebagai data aktif.`);
+      });
+    }
+
+    function openResetConfirm() {
+      showModal(`${modalHeader("Reset data demo?", "Kembalikan semua barang, lokasi, saldo, dan transaksi ke kondisi awal.", "reset")}<form id="modalForm" data-form="reset"><div class="modal-content"><p style="margin:0;color:var(--muted);font-size:12px;line-height:1.7">Perubahan yang Anda coba di mockup ini akan hilang. Kode produksi GAHub tidak terpengaruh.</p></div><div class="modal-actions"><button class="button" type="button" data-action="close-modal">Batal</button><button class="button button-primary" type="submit">Reset demo</button></div></form>`);
+      $("#modalForm").addEventListener("submit", event => {
+        event.preventDefault();
+        state = createInitialState();
+        closeModal(); render(); toast("Demo direset", "Data contoh kembali ke kondisi awal.");
+      });
+    }
+
+    function closeMobileMenu() {
+      $("#sidebar").classList.remove("open");
+      $("#mobileOverlay").classList.remove("visible");
+    }
+
+    document.addEventListener("click", event => {
+      const tab = event.target.closest("[data-tab]");
+      if (tab) return setTab(tab.dataset.tab);
+      const itemLink = event.target.closest("[data-open-item]");
+      if (itemLink) return openDetail(itemLink.dataset.openItem);
+      const locationFilter = event.target.closest("[data-location-filter]");
+      if (locationFilter) {
+        state.tab = "items"; state.location = locationFilter.dataset.locationFilter; state.search = ""; state.status = "all"; render(); return;
+      }
+      const action = event.target.closest("[data-action]");
+      if (!action) return;
+      const type = action.dataset.action;
+      if (type === "close-modal") return closeModal();
+      if (type === "movement") return openMovement(action.dataset.movement, action.dataset.id || "", action.dataset.source || "page");
+      if (type === "item-form") return openItemForm(action.dataset.id || "");
+      if (type === "location-form") return openLocationForm(action.dataset.id || "");
+      if (type === "archive") return openArchiveConfirm(action.dataset.kind, action.dataset.id);
+      if (type === "reset-filters") { state.search = ""; state.location = "all"; state.status = "all"; state.movement = "all"; render(); return; }
+    });
+
+    $("#modal").addEventListener("click", event => {
+      if (event.target === $("#modal")) closeModal();
+    });
+    $("#themeToggle").addEventListener("click", () => { state.theme = state.theme === "light" ? "dark" : "light"; render(); });
+    $("#resetDemo").addEventListener("click", openResetConfirm);
+    $("#mobileMenu").addEventListener("click", () => { $("#sidebar").classList.add("open"); $("#mobileOverlay").classList.add("visible"); });
+    $("#mobileOverlay").addEventListener("click", closeMobileMenu);
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeMobileMenu(); });
+
+    hydrateIcons();
+    render();
+  </script>
+</body>
+</html>
